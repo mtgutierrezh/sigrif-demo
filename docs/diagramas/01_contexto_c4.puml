@@ -1,4 +1,9 @@
 @startuml
+skinparam defaultFontSize 26
+skinparam dpi 300
+skinparam nodesep 35
+skinparam ranksep 50
+skinparam wrapWidth 240
 !include <C4/C4_Context>
 
 title SIGRIF · Diagrama de contexto C4

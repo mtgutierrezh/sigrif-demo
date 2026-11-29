@@ -1,16 +1,23 @@
 # Diagramas C4 de SIGRIF
 
-Seis vistas de la arquitectura **realmente desplegada** al 29-11-2026. Las
+Nueve vistas de la arquitectura **realmente desplegada** al 29-11-2026. Las
 fuentes están en PlantUML/C4 y se exportan a PNG (documentos) y SVG (edición).
 
 | # | Diagrama | Qué muestra | Fuente | Exportados |
 |---|---|---|---|---|
 | 01 | Contexto | Actores, SIGRIF y sistemas externos: DMC, Open-Meteo, CONAF/IDE, Cognito, Bedrock y SNS/SQS. | [`01_contexto_c4.puml`](01_contexto_c4.puml) | [PNG](01_contexto_c4.png) · [SVG](01_contexto_c4.svg) |
 | 02 | Contenedores | Nginx+React, API, IA, ingesta, PostGIS, Prometheus, Grafana y node-exporter dentro de la EC2; servicios AWS administrados. | [`02_contenedores_c4.puml`](02_contenedores_c4.puml) | [PNG](02_contenedores_c4.png) · [SVG](02_contenedores_c4.svg) |
-| 03 | Componentes | Routers, auth, evaluación, cliente IA, alertas, prioridad, reportes y repositorio; componentes del servicio IA. | [`03_componentes_c4.puml`](03_componentes_c4.puml) | [PNG](03_componentes_c4.png) · [SVG](03_componentes_c4.svg) |
+| 03a | Componentes de la API | Routers, auth, evaluación, cliente IA, alertas, prioridad, reportes y repositorio. | [`03a_componentes_api_c4.puml`](03a_componentes_api_c4.puml) | [PNG](03a_componentes_api_c4.png) |
+| 03b | Componentes del servicio IA | Cargador del modelo, predictor, explicación, OCR, consumidor SQS y métricas. | [`03b_componentes_ia_c4.puml`](03b_componentes_ia_c4.puml) | [PNG](03b_componentes_ia_c4.png) |
 | 04 | Despliegue | EC2 `t3.small`, AL2023, EBS 20 GB, Docker Compose, blue/green, Elastic IP, SSM y servicios AWS. | [`04_despliegue_c4.puml`](04_despliegue_c4.puml) | [PNG](04_despliegue_c4.png) · [SVG](04_despliegue_c4.svg) |
 | 05 | CI/CD | `ci.yml`, `deploy.yml`, GHCR, S3, SSM, blue-green y el bloqueo OIDC por SCP. | [`05_ci_cd_c4.puml`](05_ci_cd_c4.puml) | [PNG](05_ci_cd_c4.png) · [SVG](05_ci_cd_c4.svg) |
-| 06 | Secuencia | Consulta pública, login, evaluación, alerta, OCR e ingesta asíncrona. | [`06_secuencia_evaluacion.puml`](06_secuencia_evaluacion.puml) | [PNG](06_secuencia_evaluacion.png) · [SVG](06_secuencia_evaluacion.svg) |
+| 06a | Secuencia de evaluación | Consulta autenticada, inferencia, persistencia y alerta. | [`06a_secuencia_consulta.puml`](06a_secuencia_consulta.puml) | [PNG](06a_secuencia_consulta.png) |
+| 06b | Secuencia de OCR e ingesta | OCR con Bedrock, ficha confirmada e ingesta asíncrona con SNS/SQS. | [`06b_secuencia_ocr_ingesta.puml`](06b_secuencia_ocr_ingesta.puml) | [PNG](06b_secuencia_ocr_ingesta.png) |
+| 07 | Flujo de código del servicio IA | `predict_risk` → `predict` → `predict_details` → `feature_vector`; OCR → `extract_text` → Bedrock. | [`07_flujo_codigo_ia.puml`](07_flujo_codigo_ia.puml) | [PNG](07_flujo_codigo_ia.png) |
+
+Las vistas combinadas `03_componentes_c4.*` y `06_secuencia_evaluacion.*` se
+conservan como referencia, pero el informe usa las versiones divididas para
+mantener la fuente legible al imprimir.
 
 ## Lectura rápida
 

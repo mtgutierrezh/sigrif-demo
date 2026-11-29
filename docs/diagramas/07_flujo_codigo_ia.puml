@@ -1,0 +1,46 @@
+@startuml
+title SIGRIF · Flujo real de código del servicio IA
+
+skinparam defaultFontSize 26
+skinparam dpi 300
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam wrapWidth 250
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+package "Predicción de riesgo" {
+  [API SIGRIF\nPOST /evaluate] as A1
+  [ia_client.predict_risk()\nsrc/sigrif/ia/client.py] as A2
+  [ia.main.predict()\nPOST /predict] as A3
+  [RiskModel.predict_details()\nsrc/sigrif/ml.py] as A4
+  [model_spec.feature_vector()\n6 variables] as A5
+
+  A1 --> A2 : HTTP
+  A2 --> A3 : POST /predict
+  A3 --> A4 : 6 variables
+  A4 --> A5 : features
+  note right of A4
+    Retorna clase, probabilidades
+    y factores a ia.main.predict().
+  end note
+}
+
+package "OCR de ficha de terreno" {
+  [API SIGRIF\nPOST /field-reports/ocr] as B1
+  [ia_client.ocr_image()\nsrc/sigrif/ia/client.py] as B2
+  [ia.main.ocr()\nPOST /ocr] as B3
+  [bedrock_ocr.extract_text()\nsrc/sigrif/ia/bedrock_ocr.py] as B4
+  [Amazon Bedrock\nNova Lite] as B5
+
+  B1 --> B2 : multipart
+  B2 --> B3 : POST /ocr
+  B3 --> B4 : imagen
+  B4 --> B5 : Converse
+  note right of B4
+    Retorna el texto extraído
+    a ia.main.ocr().
+  end note
+}
+
+@enduml

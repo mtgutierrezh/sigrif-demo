@@ -1,4 +1,9 @@
 @startuml
+skinparam defaultFontSize 30
+skinparam dpi 300
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam wrapWidth 250
 !include <C4/C4_Deployment>
 
 title SIGRIF · Diagrama de despliegue C4 (AWS us-east-2)

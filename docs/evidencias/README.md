@@ -1,10 +1,11 @@
 # Evidencias de producto · SIGRIF
 
 Selección de capturas reales del sistema desplegado, tomadas entre el **16 y el
-25 de noviembre de 2026**. No se copió el ZIP completo: se eligieron las imágenes
+29 de noviembre de 2026**. No se copió el ZIP completo: se eligieron las imágenes
 que respaldan las afirmaciones del README, la cápsula y la presentación.
 
-**Origen:** `EA3/EP3/evidencias/2026-11-16-final/screenshots/`
+**Origen:** `EA3/EP3/evidencias/2026-11-16-final/screenshots/`, recapturas de
+producción del 29-11-2026 (E2E y OCR) y re-render del reporte del 16-11-2026.
 **Sitio:** <https://sigrif-valparaiso.duckdns.org>
 **Verificación de URLs:** [`salidas/verificacion_2026-11-29.txt`](salidas/verificacion_2026-11-29.txt)
 
@@ -19,7 +20,7 @@ que respaldan las afirmaciones del README, la cápsula y la presentación.
 | [`02_mapa_riesgo.png`](mapa/02_mapa_riesgo.png) | Mapa de riesgo por zona, sin malla H3; niveles Bajo/Medio/Alto y panel de zona. |
 | [`03_mapa_combustible.png`](mapa/03_mapa_combustible.png) | Capa de combustible derivada de CONAF 2019, con malla H3 res 8. |
 | [`04_mapa_probabilidad.png`](mapa/04_mapa_probabilidad.png) | Capa de probabilidad histórica marcada como **experimental/no operativa**. |
-| [`08_mapa_alto.png`](mapa/08_mapa_alto.png) | Zona 51 (Sector Tranque de la Luz) en nivel **Alto**, P(Alto) 1,00 y variables de la lectura. |
+| [`08_mapa_alto.png`](mapa/08_mapa_alto.png) | Zona 51 (Sector Tranque de la Luz) en nivel **Alto**, P(Alto) 1,00 y variables de la lectura. Es un **escenario simulado** con entrada manual, no una predicción real. |
 | [`14_mapa_paleta.png`](mapa/14_mapa_paleta.png) | Paleta final de riesgo y leyenda compacta. |
 | [`24_mapa_cerca_de_mi.png`](mapa/24_mapa_cerca_de_mi.png) | Botón "Cerca de mí": geolocalización del navegador y selección de la zona más cercana; las coordenadas no se envían ni se guardan. |
 
@@ -30,11 +31,12 @@ que respaldan las afirmaciones del README, la cápsula y la presentación.
 | [`06_swagger.png`](operacion/06_swagger.png) | OpenAPI/Swagger publicado en `/docs`, con los endpoints reales. |
 | [`09_grafana_dashboard.png`](operacion/09_grafana_dashboard.png) | Dashboard **SIGRIF · Operación** con sesión: requests, p95, mensajes IA, servicios, cola SQS, frescura, alertas y drift PSI. |
 | [`11_operaciones.png`](operacion/11_operaciones.png) | Panel `/operaciones` con sesión de operador: frescura, distribución y estado. |
-| [`12_mapa_operador_ocr.png`](operacion/12_mapa_operador_ocr.png) | Mapa con sesión de operador y bloque para digitalizar una ficha de terreno. |
+| [`12_mapa_operador_ocr.png`](operacion/12_mapa_operador_ocr.png) | Mapa con sesión de operador y panel OCR expandido: imagen cargada, texto extraído (`PTCL-23 CHILE`), modelo y latencia. |
 | [`16_simulador_alto.png`](operacion/16_simulador_alto.png) | Simulador con preset Alto: P(Alto) 1,00, variables y alerta visual. |
 | [`17_alertas_limpio.png`](operacion/17_alertas_limpio.png) | Centro de alertas con tabla, comuna, nivel, P(Alto), estado y responsable. |
 | [`reporte_alto-1.png`](operacion/reporte_alto-1.png) | Página 1 del reporte PDF de una zona en Alto: nivel, probabilidad, factores y escenario. |
-| [`reporte_alto-2.png`](operacion/reporte_alto-2.png) | Página 2 del reporte: prescripción y acciones recomendadas. |
+| [`reporte_alto-2.png`](operacion/reporte_alto-2.png) | Continuación del reporte (acciones 4–5 y disclaimer), recortada al contenido para que no quede 80 % vacía. |
+| [`reporte_alto_completo.png`](operacion/reporte_alto_completo.png) | Reporte completo en una sola imagen: páginas 1 y 2 unidas, con las cinco acciones y el disclaimer. |
 
 ## `fase1/`
 
@@ -58,10 +60,13 @@ que respaldan las afirmaciones del README, la cápsula y la presentación.
 ## `pruebas/`
 
 Esta carpeta la mantiene la línea de pruebas del equipo. Contiene la salida de
-la suite (`01_unitarias.txt`), la captura del login E2E, las pruebas
-metamórficas (`05_*`), las de robustez (`06_*`) y las carpetas de seguridad,
-rendimiento, recuperación, sesgo y drift. **No se modificó** desde esta
-documentación de producto.
+la suite (`01_unitarias.txt`), las capturas E2E, las pruebas metamórficas
+(`05_*`), las de robustez (`06_*`) y las carpetas de seguridad, rendimiento,
+recuperación, sesgo y drift.
+
+Las capturas `e2e/04_historial.png` y `e2e/05_notificaciones.png` se
+recapturaron el 29-11-2026 en viewport 1440 × 1000 (antes eran full-page de
+1.425 × 6.000 px y no se leían al tamaño normal).
 
 ## `salidas/`
 
@@ -86,7 +91,7 @@ zonas, modelo `random-forest-0.2.0` y color activo `blue`.
 - **README / informe:** las tablas de arriba indican qué afirmación respalda cada
   captura.
 - **Cápsula:** `08_mapa_alto`, `21_operaciones_fase1`, `09_grafana_dashboard`,
-  `26_prioridad_territorial` y `reporte_alto-1/2` son las tomas principales.
+  `26_prioridad_territorial` y `reporte_alto_completo` son las tomas principales.
 - **Pitch:** `14_mapa_paleta` y `08_mapa_alto` comunican el valor en pocos
   segundos.
 - **Manual de usuario:** `24_mapa_cerca_de_mi`, `16_simulador_alto`,
