@@ -40,3 +40,8 @@ ACCESOS.local.md
 ml/cache/
 
 ml/real_model.joblib
+
+# Entregables de evaluacion: se entregan en AVA, no se versionan.
+docs/
+videos/
+presentacion_capsula/

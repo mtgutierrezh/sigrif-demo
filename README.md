@@ -66,9 +66,6 @@ API FastAPI ──────────────► Amazon Cognito (JWKS, 
 Prometheus ─► Grafana        CloudWatch (logs y alarmas)
 ```
 
-Diagramas y detalle: [`docs/diagramas/`](docs/diagramas/README.md) y
-[`docs/arquitectura/ARQUITECTURA.md`](docs/arquitectura/ARQUITECTURA.md).
-
 | Capa | Tecnología |
 |---|---|
 | Frontend | React 19, Vite 5, TypeScript 5.7, Leaflet 1.9, TanStack Query 5, Tailwind 4 |
@@ -106,9 +103,6 @@ scripts/               Entrenamiento, seed, smoke, blue-green, SSM, Cognito
 ml/                    Dataset card, model card, métricas y artefactos
 observability/         Prometheus y dashboard Grafana
 tests/                 Suite backend
-docs/                  Arquitectura, diagramas C4 y evidencias
-videos/                Guiones de cápsula, pitch, manual y runbook
-presentacion_capsula/  PPTX/PDF de apoyo (6 láminas)
 ```
 
 `docker-compose.prod.yml` es el compose de producción. `dist/` y `build/` son
@@ -345,8 +339,8 @@ Medición base de la entrega: **195 pruebas backend** (2 omitidas, cobertura
 **≈79,7 %**) y **38 pruebas frontend**. La verificación final del 29-11-2026,
 con la matriz ampliada de pruebas de robustez y metamórficas, reporta
 **233 aprobadas + 2 omitidas** y **80,06 %** de cobertura. La cobertura mínima
-configurada es 60 %. El detalle de la matriz de diez pasos está en
-[`docs/pruebas/INFORME_PRUEBAS.md`](docs/pruebas/INFORME_PRUEBAS.md).
+configurada es 60 %. La matriz de diez pasos y las evidencias se incluyen en
+la documentación de la entrega.
 
 `make test-e2e` usa `SIGRIF_E2E=1`; si `AUTH_ENABLED=true`, define
 `SIGRIF_E2E_TOKEN` con un token de Cognito del grupo `operadores`.
@@ -451,17 +445,13 @@ desplegado** y no debe presentarse como la arquitectura activa.
     para demo" aunque la ingesta de producción usa DMC real. Es un ajuste
     editorial pendiente, fuera del alcance de esta entrega.
 
-## 15. Documentación y material de apoyo
+## 15. Documentación técnica
 
-- [Arquitectura arc42](docs/arquitectura/ARQUITECTURA.md)
-- [Diagramas C4](docs/diagramas/README.md)
-- [Evidencias](docs/evidencias/README.md)
-- [Informe de pruebas](docs/pruebas/INFORME_PRUEBAS.md)
 - [Enlaces del proyecto](LINKS_PROYECTO.md)
-- [Guiones de video](videos/README.md)
-- [Presentación de 6 láminas](presentacion_capsula/README.md)
 - [Model card](ml/MODEL_CARD.md) · [Dataset card](ml/DATASET_CARD.md)
 - [Despliegue free-tier](infra/free-tier/README.md)
+
+El informe técnico, las cápsulas y las láminas de apoyo se entregan en AVA.
 
 ## 16. Equipo
 

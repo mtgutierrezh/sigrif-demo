@@ -1,9 +1,0 @@
-# Rate limit Nginx · 2026-11-29T06:54:36Z
-Nginx: limit_req zone=api rate=10r/s burst=20 nodelay
-
-$ seq 1 80 | xargs -P 20 ... (sin 429; el arranque de curl espacia las solicitudes)
-     80 200
-
-$ seq 1 300 | xargs -P 50 -I{} curl -sS -o /dev/null -w '%{http_code}\n' https://sigrif-valparaiso.duckdns.org/api/v1/status | sort | uniq -c
-    196 200
-    104 429
