@@ -32,8 +32,7 @@ def main() -> None:
     last_season = frame["season"].max()
     latest = frame[frame["season"] == last_season].copy()
     by_zone = {
-        str(row.zone_name): float(row.p_calibrated)
-        for row in latest.itertuples(index=False)
+        str(row.zone_name): float(row.p_calibrated) for row in latest.itertuples(index=False)
     }
     by_comuna: dict[str, float] = {}
     for comuna, group in latest.groupby("comuna"):

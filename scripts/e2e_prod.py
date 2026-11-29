@@ -31,9 +31,7 @@ import websocket
 
 BASE_URL = os.getenv("SIGRIF_BASE_URL", "https://sigrif-valparaiso.duckdns.org")
 ZONE_ID = int(os.getenv("SIGRIF_E2E_ZONE", "220"))
-EVIDENCE_DIR = Path(
-    os.getenv("SIGRIF_E2E_OUT", "docs/evidencias/pruebas/e2e")
-).resolve()
+EVIDENCE_DIR = Path(os.getenv("SIGRIF_E2E_OUT", "docs/evidencias/pruebas/e2e")).resolve()
 CHROMIUM = os.getenv("SIGRIF_CHROMIUM", "chromium")
 USER = os.getenv("SIGRIF_E2E_USER", "")
 PASSWORD = os.getenv("SIGRIF_E2E_PASSWORD", "")
@@ -163,7 +161,9 @@ def _start_chromium(profile_dir: Path) -> tuple[subprocess.Popen[bytes], int]:
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1) as response:
+            with urllib.request.urlopen(
+                f"http://127.0.0.1:{port}/json/version", timeout=1
+            ) as response:
                 json.load(response)
             return process, port
         except Exception:
@@ -434,9 +434,7 @@ def _console_errors(cdp: CDP) -> list[str]:
             if status >= 400:
                 errors.append(f"http {status}: {response.get('url', '')}")
         elif method == "Network.loadingFailed" and not params.get("canceled"):
-            errors.append(
-                f"network: {params.get('errorText')} ({params.get('type')})"
-            )
+            errors.append(f"network: {params.get('errorText')} ({params.get('type')})")
     seen: set[str] = set()
     unique: list[str] = []
     for item in errors:
@@ -476,7 +474,12 @@ def run(evidence_dir: Path) -> dict[str, Any]:
         pages = (
             ("alertas", "/alertas", "Alertas", "03_alertas.png"),
             ("historial", "/historial", "Historial de evaluaciones", "04_historial.png"),
-            ("notificaciones", "/notificaciones", "Centro de notificaciones", "05_notificaciones.png"),
+            (
+                "notificaciones",
+                "/notificaciones",
+                "Centro de notificaciones",
+                "05_notificaciones.png",
+            ),
         )
         for key, path, expected, filename in pages:
             summary["steps"][key] = _page_check(
@@ -491,10 +494,11 @@ def run(evidence_dir: Path) -> dict[str, Any]:
         zone_ok = bool(summary["steps"]["mapa_zona"].get("risk_level")) and bool(
             summary["steps"]["mapa_zona"].get("probability_alto") is not None
         )
-        reports_ok = all(
-            summary["steps"][key].get("ok") for key in ("pdf", "csv")
+        reports_ok = all(summary["steps"][key].get("ok") for key in ("pdf", "csv"))
+        pages_ok = all(
+            summary["steps"][key].get("loaded")
+            for key in ("alertas", "historial", "notificaciones")
         )
-        pages_ok = all(summary["steps"][key].get("loaded") for key in ("alertas", "historial", "notificaciones"))
         summary["checks"] = {
             "login": login_ok,
             "mapa_y_panel": zone_ok,

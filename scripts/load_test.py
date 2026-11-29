@@ -138,13 +138,8 @@ class PrometheusSampler(threading.Thread):
         return round(float(results[0]["value"][1]), 2)
 
     def run(self) -> None:
-        cpu_query = (
-            '100 - (avg by(instance) '
-            '(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)'
-        )
-        memory_query = (
-            "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)"
-        )
+        cpu_query = '100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)'
+        memory_query = "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)"
         try:
             with httpx.Client(
                 auth=(self.user, self.password),
@@ -192,7 +187,8 @@ def _ssm_command(instance: str, region: str, loops: int) -> str:
         'echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ)"; '
         "top -bn1 | head -5; "
         "free -m | head -3; "
-        "docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' 2>/dev/null || true; "
+        "docker stats --no-stream --format "
+        "'{{.Name}} {{.CPUPerc}} {{.MemUsage}}' 2>/dev/null || true; "
         "sleep 5; "
         "done"
     )
@@ -357,10 +353,14 @@ def run(
         if prometheus is not None:
             prometheus.stop()
         sampler = _collect_ssm_sampler(sampler, out_dir)
-    prometheus_summary = prometheus.summary() if prometheus is not None else {
-        "available": False,
-        "error": "sin credenciales de Grafana/Prometheus",
-    }
+    prometheus_summary = (
+        prometheus.summary()
+        if prometheus is not None
+        else {
+            "available": False,
+            "error": "sin credenciales de Grafana/Prometheus",
+        }
+    )
     if prometheus is not None and prometheus_summary["samples"]:
         samples_path = out_dir / "cpu_ram.csv"
         with samples_path.open("w", newline="", encoding="utf-8") as handle:
@@ -424,9 +424,7 @@ def main() -> int:
             {
                 "stages": summary["stages"],
                 "prometheus": {
-                    key: value
-                    for key, value in summary["prometheus"].items()
-                    if key != "samples"
+                    key: value for key, value in summary["prometheus"].items() if key != "samples"
                 },
                 "sampler": summary["sampler"],
                 "aborted_by_cpu": summary["aborted_by_cpu"],

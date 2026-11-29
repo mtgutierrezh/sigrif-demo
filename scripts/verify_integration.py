@@ -25,9 +25,7 @@ BASE_URL = os.getenv("SIGRIF_BASE_URL", "https://sigrif-valparaiso.duckdns.org")
 REGION = os.getenv("SIGRIF_COGNITO_REGION", "us-east-2")
 POOL_ID = os.getenv("SIGRIF_COGNITO_POOL_ID", "us-east-2_rfZfTr0dl")
 CLIENT_ID = os.getenv("SIGRIF_COGNITO_CLIENT_ID", "7d1mqes31pa7bos7ujtn2no1vf")
-OUT = Path(
-    os.getenv("SIGRIF_INTEGRATION_OUT", "docs/evidencias/pruebas/integration")
-).resolve()
+OUT = Path(os.getenv("SIGRIF_INTEGRATION_OUT", "docs/evidencias/pruebas/integration")).resolve()
 USER = os.getenv("SIGRIF_E2E_USER", "")
 PASSWORD = os.getenv("SIGRIF_E2E_PASSWORD", "")
 
@@ -130,7 +128,9 @@ def run() -> dict[str, Any]:
     result["public"] = public
     result["operator"] = operator
     result["cognito"]["jwks_status"] = jwks["status"]
-    result["cognito"]["jwks_keys"] = len(jwks["body"].get("keys", [])) if isinstance(jwks["body"], dict) else 0
+    result["cognito"]["jwks_keys"] = (
+        len(jwks["body"].get("keys", [])) if isinstance(jwks["body"], dict) else 0
+    )
 
     status_body = public["status"]["body"]
     services = operator["services"]["body"].get("services", [])
@@ -165,11 +165,11 @@ def run() -> dict[str, Any]:
         "cognito_jwks_ok": jwks["status"] == 200
         and isinstance(jwks["body"], dict)
         and bool(jwks["body"].get("keys")),
-        "services_all_ok": bool(services) and all(service.get("status") == "ok" for service in services),
+        "services_all_ok": bool(services)
+        and all(service.get("status") == "ok" for service in services),
         "model_info_ok": operator["model"]["status"] == 200
         and bool(operator["model"]["body"].get("features")),
-        "drift_present": operator["drift"]["status"] == 200
-        and len(operator["drift"]["body"]) > 0,
+        "drift_present": operator["drift"]["status"] == 200 and len(operator["drift"]["body"]) > 0,
         "queue_depth_present": isinstance(overview.get("queue_depth"), int),
     }
     result["checks"] = check
@@ -238,9 +238,7 @@ def run() -> dict[str, Any]:
         ]
     )
     for service in services:
-        lines.append(
-            f"  {service.get('key')}: {service.get('status')} · {service.get('detail')}"
-        )
+        lines.append(f"  {service.get('key')}: {service.get('status')} · {service.get('detail')}")
     lines.extend(["", "Drift PSI:"])
     for item in operator["drift"]["body"]:
         lines.append(
