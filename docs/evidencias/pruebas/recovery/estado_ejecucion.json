@@ -1,11 +1,12 @@
 {
-  "generated_at": "2026-11-29T07:02:07.416198+00:00",
+  "generated_at": "2026-11-29T08:21:12.047651+00:00",
   "instance": "i-03b99e09039f981c3",
   "region": "us-east-2",
-  "executed": false,
-  "command_id": null,
-  "status": null,
-  "stdout": "",
-  "stderr": "",
-  "error": "aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'."
+  "executed": true,
+  "command_id": "d257260d-bfed-47eb-b675-679334e8ec80",
+  "status": "Success",
+  "stdout": "inicio_utc=2026-11-29T08:21:14Z\ncontenedor=sigrif-db-1\npostgres_user=sigrif\npostgres_db=sigrif\ndump_ms=19399\ndump_bytes=72293090\nrestore_ms=68635\ntable_zones origen=563 restaurado=563\ntable_evaluations origen=676708 restaurado=676708\ntable_alerts origen=4 restaurado=4\ntable_notifications origen=1440 restaurado=1440\ntable_readings origen=676708 restaurado=676708\ndrop_temp_ms=394\nrespaldo_politica:\nsin crontab para root\nsigrif-api-blue-1 sigrif-backend:fase2\nsigrif-db-1 postgis/postgis:16-3.4\nsigrif-grafana-1 grafana/grafana:11.2.0\nsigrif-ia-1 sigrif-backend:fase2\nsigrif-ingest-1 sigrif-backend:fase2\nsigrif-nginx-1 sigrif-nginx:display\nsigrif-node-exporter-1 prom/node-exporter:v1.8.2\nsigrif-prometheus-1 prom/prometheus:v2.54.1\nfin_utc=2026-11-29T08:22:57Z\n",
+  "stderr": "NOTICE:  database \"sigrif_restore_check\" does not exist, skipping\n",
+  "error": null,
+  "response_code": 0
 }

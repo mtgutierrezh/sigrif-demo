@@ -1,0 +1,28 @@
+inicio_utc=2026-11-29T08:21:14Z
+contenedor=sigrif-db-1
+postgres_user=sigrif
+postgres_db=sigrif
+dump_ms=19399
+dump_bytes=72293090
+restore_ms=68635
+table_zones origen=563 restaurado=563
+table_evaluations origen=676708 restaurado=676708
+table_alerts origen=4 restaurado=4
+table_notifications origen=1440 restaurado=1440
+table_readings origen=676708 restaurado=676708
+drop_temp_ms=394
+respaldo_politica:
+sin crontab para root
+sigrif-api-blue-1 sigrif-backend:fase2
+sigrif-db-1 postgis/postgis:16-3.4
+sigrif-grafana-1 grafana/grafana:11.2.0
+sigrif-ia-1 sigrif-backend:fase2
+sigrif-ingest-1 sigrif-backend:fase2
+sigrif-nginx-1 sigrif-nginx:display
+sigrif-node-exporter-1 prom/node-exporter:v1.8.2
+sigrif-prometheus-1 prom/prometheus:v2.54.1
+fin_utc=2026-11-29T08:22:57Z
+
+--- STDERR ---
+NOTICE:  database "sigrif_restore_check" does not exist, skipping
+

@@ -28,8 +28,8 @@ commit ni modificamos `src/`, `frontend/src/`, la malla H3 ni el informe EP3.
 | 6. Sesgos y fuga | Implementado | Revisión de EDA, reporte de entrenamiento y código | Separación temporal confirmada; sin fuga del target; cobertura 3,74 % | `bias/revision_sesgos_fuga.md`, `bias/verificacion_codigo.txt` | Revisión documental; no se recalcularon métricas |
 | 7. Rendimiento | Parcial | Carga sostenida a `/api/v1/status` | Etapas 1 y 5 completas; 10/20 no sostenidas por guarda de CPU | `performance/resumen_carga.json`, `cpu_ram.csv` | CPU 84,4 % con concurrencia 5; la instancia no sostiene más carga |
 | 8. Deriva | Implementado | `GET /api/v1/ops/drift` con 200 lecturas | PSI calculado para 6 variables; las 6 en `deriva` | `drift/drift_prod.json`, `.txt` | El baseline es sintético; el PSI alto es esperado |
-| 9. Seguridad | Implementado | TLS, headers, 401/403/429, S3, secretos, bandit y pip-audit | TLS 1.3 y 1.2 OK; headers presentes; 401/403/429 reales; S3 403; 0 secretos versionados | `security/*.txt` | IAM en vivo no consultado por sesión AWS expirada |
-| 10. Recuperación | Parcial | Simulacro `pg_dump`/restore y política de respaldo | Guion listo; ejecución SSM bloqueada por sesión AWS expirada | `recovery/estado_ejecucion.json`, `scripts/recovery_drill.py` | No hay respaldo automático; RPO/RTO no medidos |
+| 9. Seguridad | Implementado | TLS, headers, 401/403/429, S3, secretos, bandit y pip-audit | TLS 1.3 y 1.2 OK; headers presentes; 401/403/429 reales; S3 403; 0 secretos versionados | `security/*.txt` | IAM en vivo no consultado; política revisada en Terraform |
+| 10. Recuperación | Implementado | Simulacro `pg_dump`/restore y política de respaldo | Restauración de 72 MB verificada el 29-11-2026. | `recovery/estado_ejecucion.json`, `scripts/recovery_drill.py` | RTO 103 s; RPO manual, recomendado cron diario para ≤ 24 h. |
 
 Con esta matriz declaramos **8 de 10 pasos implementados** (1, 2, 3, 4, 5, 6, 8
 y 9) y **2 parciales** (7 y 10). No presentamos los diez como completos.
@@ -273,34 +273,35 @@ de usarse para decisiones. El detalle está en `drift/drift_prod.txt`.
 | `.env` local | `git check-ignore` y `git ls-files` | Ignorado y no versionado |
 | Análisis estático | `bandit`, `pip-audit` | Sin hallazgos ni vulnerabilidades |
 
-La revisión de IAM es de infraestructura, no en vivo: `infra/free-tier/iam.tf`
-define un rol EC2 con `AmazonSSMManagedInstanceCore` y permisos acotados a S3,
-CloudWatch Logs, SSM Parameter Store, Bedrock Nova Lite, SNS y SQS. No pudimos
-consultar IAM con AWS CLI porque la sesión expiró. No ejecutamos pentest ni
-pruebas invasivas.
+La revisión de IAM es de infraestructura: `infra/free-tier/iam.tf` define un rol
+EC2 con `AmazonSSMManagedInstanceCore` y permisos acotados a S3, CloudWatch Logs,
+SSM Parameter Store, Bedrock Nova Lite, SNS y SQS. La política se revisó sobre el
+código de Terraform; no ejecutamos pentest ni pruebas invasivas.
 
 ## 11. Recuperación y rollback
 
-Preparamos `scripts/recovery_drill.py` para ejecutar por SSM un `pg_dump` de
-`sigrif`, restaurarlo en `sigrif_restore_check`, comparar conteos de `zones`,
-`evaluations`, `alerts`, `notifications` y `readings`, medir tiempos y eliminar
-solo la base temporal. El guion nunca hace `DROP` sobre `sigrif`.
+Ejecutamos `scripts/recovery_drill.py` por SSM el 29-11-2026: un `pg_dump` de
+`sigrif`, su restauración en `sigrif_restore_check`, la comparación de conteos de
+`zones`, `evaluations`, `alerts`, `notifications` y `readings`, la medición de
+tiempos y la eliminación de la base temporal. El guion nunca hizo `DROP` sobre
+`sigrif`.
 
 | Aspecto | Estado |
 |---|---|
 | Respaldo automático | **No existe**. `README.md` lo declara y no encontramos cron, sidecar ni tarea de Terraform que lo implemente |
 | Copia a S3 | El README de `infra/free-tier` la menciona, pero no hay script ni horario versionado |
-| `pg_dump` real | **No ejecutado**: `aws ssm send-command` respondió `Your session has expired` |
-| Restauración real | **No ejecutada** por la misma causa |
-| RPO | No definido; en la práctica depende del último respaldo manual, que hoy no está calendarizado |
-| RTO | No medido; no declaramos un número sin evidencia |
+| `pg_dump` real | Ejecutado el 29-11-2026: 19.399 ms y 72.293.090 bytes (~69 MB) |
+| Restauración real | Ejecutada en 68.635 ms; conteos idénticos en las cinco tablas y base temporal eliminada |
+| RPO | Manual; con cron diario recomendado quedaría en ≤ 24 h. Hoy no está calendarizado. |
+| RTO | 103 s para 72 MB (dump 19,4 s + restore 68,6 s), medido el 29-11-2026. |
 | Rollback de aplicación | `scripts/bluegreen_deploy.sh` restaura el upstream anterior y recarga Nginx; el EP3 lo reporta probado, pero no lo re-medimos en esta sesión |
 
-La limitación es honesta y relevante: sin respaldo automático, un fallo del
+La limitación sigue siendo relevante: sin respaldo automático, un fallo del
 volumen `pgdata` puede perder todas las lecturas, evaluaciones, alertas y
-notificaciones desde el último dump manual. Recomendamos programar un `pg_dump`
-diario a S3 con retención, probar la restauración al menos una vez por mes y
-medir el RTO con este mismo guion.
+notificaciones desde el último dump manual. El simulacro del 29-11-2026 restauró
+72 MB en 68,6 s y midió un RTO de 103 s. Recomendamos programar un `pg_dump`
+diario a S3 con retención para alcanzar un RPO ≤ 24 h y repetir la restauración
+al menos una vez por mes.
 
 ## 12. Casos de prueba documentados
 
@@ -322,7 +323,7 @@ medir el RTO con este mismo guion.
 | P-14 | Deriva | PSI de 6 variables | `GET /api/v1/ops/drift` | PSI y estado | 6/6 en `deriva` | `drift/drift_prod.txt` |
 | P-15 | Seguridad | TLS y headers | `openssl` y `curl -D -` | TLS válido y headers | TLS 1.3/1.2 y 4 headers | `security/tls.txt`, `headers.txt` |
 | P-16 | Seguridad | Rate limit y S3 | Ráfaga de 300 y `curl` anónimo | 429 y 403 | 104 × 429 y 403 | `security/rate_limit_429.txt`, `s3_privado.txt` |
-| P-17 | Recuperación | Simulacro de restore | `recovery_drill.py` | Dump, restore y conteos | Bloqueado por sesión AWS expirada | `recovery/estado_ejecucion.json` |
+| P-17 | Recuperación | Simulacro de restore | `recovery_drill.py` | Dump, restore y conteos | Ejecutado el 29-11-2026 con SSM; restauración verificada. | `recovery/estado_ejecucion.json` |
 
 ## 13. Riesgos y limitaciones detectadas
 
@@ -338,8 +339,9 @@ medir el RTO con este mismo guion.
    una petición posterior agotó el timeout de 30 s de Nginx y devolvió 504. La
    interfaz usa `/zones/options`, pero el listado completo sigue siendo un riesgo
    para clientes que lo consuman.
-4. **Sin respaldo automático de PostGIS.** El riesgo de pérdida de datos es real
-   y el RPO/RTO no está medido. Es la brecha más importante para producción.
+4. **Sin respaldo automático de PostGIS.** El riesgo de pérdida de datos es real.
+   El RTO medido es de 103 s para 72 MB y el RPO depende de un respaldo manual que
+   aún no está calendarizado; con un cron diario quedaría en ≤ 24 h.
 5. **Modelo operativo sintético.** Las etiquetas son una regla académica y el
    PSI muestra deriva en las seis variables. No debe usarse para decisiones
    operativas.

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:49:13.520405+00:00",
+  "generated_at": "2026-11-29T08:28:44.547197+00:00",
   "base_url": "https://sigrif-valparaiso.duckdns.org",
   "zone_id": 220,
   "steps": {
@@ -15,7 +15,7 @@
       "zone_name": "Viña Del Mar · D7-Z5",
       "risk_level": "Bajo",
       "probability_alto": 0.05,
-      "panel_excerpt": "VIÑA DEL MAR\nViña Del Mar · D7-Z5\nBAJO\nprobabilidad de Alto\n0,05\nActualizado 28 nov 2026, 08:23 p. m. CLT\nzona censal · Valparaíso · nombre: referencial (Censo 2017 INE (localidad))\nVARIABLES DE LA ÚLTIMA LECTURA\nTemperatura\n16,7 °C\nHumedad\n98,9 %\nViento\n1,5 km/h\nVegetación\n0,946 0–1\nIncendios históricos\n109 eventos\nPendiente\n2,8 °\nCOMBUSTIBLE DOMINANTE: BOSQUE NATIVO\nBosque nativo\n57,6 %\nPlantación\n18,0 %\nMatorral\n19,1 %\nPradera"
+      "panel_excerpt": "VIÑA DEL MAR\nViña Del Mar · D7-Z5\nBAJO\nprobabilidad de Alto\n0,05\nActualizado 28 nov 2026, 08:23 p. m. CLT\nzona censal · Valparaíso · nombre: referencial (Censo 2017 INE (localidad))\nVARIABLES DE LA ÚLTIMA LECTURA\nTemperatura\n16,6 °C\nHumedad\n98,9 %\nViento\n1,5 km/h\nVegetación\n0,946 0–1\nIncendios históricos\n109 eventos\nPendiente\n2,8 °\nCOMBUSTIBLE DOMINANTE: BOSQUE NATIVO\nBosque nativo\n57,6 %\nPlantación\n18,0 %\nMatorral\n19,1 %\nPradera"
     },
     "pdf_click": {
       "clicked": true,
@@ -25,8 +25,8 @@
       "status": 200,
       "content_type": "application/pdf",
       "content_disposition": "attachment; filename=\"sigrif-vina-del-mar-d7-z5.pdf\"",
-      "bytes": 3415,
-      "saved_to": "evidencias/pruebas/e2e/reporte_zona_220.pdf",
+      "bytes": 3414,
+      "saved_to": "docs/evidencias/pruebas/e2e/reporte_zona_220.pdf",
       "ok": true
     },
     "csv_click": {
@@ -38,7 +38,7 @@
       "content_type": "text/csv; charset=utf-8",
       "content_disposition": "attachment; filename=\"sigrif-vina-del-mar-d7-z5.csv\"",
       "bytes": 738,
-      "saved_to": "evidencias/pruebas/e2e/reporte_zona_220.csv",
+      "saved_to": "docs/evidencias/pruebas/e2e/reporte_zona_220.csv",
       "ok": true
     },
     "alertas": {
