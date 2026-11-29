@@ -264,7 +264,7 @@ add_textbox(slide, 7.78, 5.6, 4.65, 0.22,
             "Escenario simulado · 16-11-2026", 9, MUTED)
 add_textbox(slide, 7.78, 5.82, 4.65, 0.22,
             "Entrada manual; no es una predicción real.", 8, MUTED)
-notes(slide, "Fuente: docs/evidencias/mapa/08_mapa_alto.png (16-11-2026). "
+notes(slide, "Expositor: Víctor. Fuente: docs/evidencias/mapa/08_mapa_alto.png (16-11-2026). "
              "El mapa muestra un ESCENARIO SIMULADO con variables ingresadas a mano "
              "(temperatura 35 °C, humedad 18 %, viento 65 km/h); no es una predicción "
              "real ni una condición observada. Cifras base: 563 zonas, 38 comunas, "
@@ -328,7 +328,7 @@ for a, b in facts:
 
 add_footer(slide, 2, "Fuente: docker-compose.prod.yml, nginx/nginx.prod.https.conf, "
                      "scripts/bluegreen_deploy.sh y /api/v1/version (29-11-2026).")
-notes(slide, "El diagrama resume la vista de contenedores. La fuente completa está en "
+notes(slide, "Expositor: Matías. El diagrama resume la vista de contenedores. La fuente completa está en "
              "docs/diagramas/02_contenedores_c4.png y 04_despliegue_c4.png. "
              "No hay ECS/Fargate desplegado; infra/ es arquitectura objetivo.")
 
@@ -381,7 +381,7 @@ add_textbox(slide, 7.14, 5.65, 5.15, 0.68,
 
 add_footer(slide, 3, "Fuente: ml/metrics.json, ml/model_metadata.json, README §8; "
                      "cobertura de población según /api/v1/ops/priority.")
-notes(slide, "No afirmar que el modelo predice incendios reales ni que el CRISP-DM "
+notes(slide, "Expositor: Matías. No afirmar que el modelo predice incendios reales ni que el CRISP-DM "
              "está operativo. Las etiquetas son académicas.")
 
 # ---------------------------------------------------------------------------
@@ -433,7 +433,7 @@ add_textbox(slide, 0.75, 6.62, 5.15, 0.22,
 
 add_footer(slide, 4, "Fuente: auth.py, nginx.prod.https.conf, docker-compose.prod.yml, "
                      "observability/ y /api/v1/version (29-11-2026) · captura 16-11-2026.")
-notes(slide, "El dashboard se muestra sin recorte adicional: las 10 tarjetas y la fila "
+notes(slide, "Expositor: David. El dashboard se muestra sin recorte adicional: las 10 tarjetas y la fila "
              "KPI están completas; el panel de drift inferior queda parcial porque la "
              "captura original termina ahí. Los datos son del 16-11-2026, no prometer "
              "cifras en vivo. El color blue y la imagen fase2 se verificaron el 29-11-2026.")
@@ -478,7 +478,7 @@ add_textbox(slide, 0.55, 6.7, 12.1, 0.22,
 add_footer(slide, 5, "Fuente: /api/v1/status y /api/v1/version (29-11-2026), "
                      "docs/evidencias/salidas/verificacion_2026-11-29.txt, /api/v1/ops/executive "
                      "y centro de alertas.")
-notes(slide, "El p95 de /api/v1/status es una ventana móvil de las últimas 500 "
+notes(slide, "Expositor: David. El p95 de /api/v1/status es una ventana móvil de las últimas 500 "
              "solicitudes a la API; el valor 1.689 ms corresponde a la verificación "
              "del 29-11 a las 03:48 CLT. "
              "El campo active_alerts de /status cuenta zonas en nivel Alto, no alertas de la "
@@ -530,7 +530,7 @@ add_textbox(slide, 0.78, 6.42, 11.7, 0.22,
 
 add_footer(slide, 6, "Fuente: README §14, docs/arquitectura/ARQUITECTURA.md §11 y "
                      "infra/free-tier/README.md.")
-notes(slide, "Cerrar con honestidad: los límites son parte del diseño. No prometer "
+notes(slide, "Expositor: Víctor. Cerrar con honestidad: los límites son parte del diseño. No prometer "
              "producción ni alta disponibilidad para el EFT.")
 
 prs.save(OUT)

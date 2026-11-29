@@ -105,6 +105,22 @@ el centro de alertas.
 
 **Fuente:** `README.md §14`, `docs/arquitectura/ARQUITECTURA.md §11`.
 
+## Reparto y tiempos de la cápsula
+
+| Tiempo | Lámina | Expositor | Tema |
+|---|---|---|---|
+| 0:00–1:05 | 01 | Víctor | Problema, propuesta y alcance |
+| 1:05–2:50 | 02 | Matías | Arquitectura desplegada |
+| 2:50–4:10 | 03 | Matías | Datos y modelo |
+| 4:10–5:55 | 04 | David | Despliegue, seguridad y operación |
+| 5:55–8:00 | demo | Víctor | Demo del flujo real |
+| 8:00–9:10 | 05 | David | Resultados y evidencia |
+| 9:10–9:45 | 06 | Víctor | Límites, continuidad y cierre |
+
+**Duración objetivo:** 9:45, dentro del rango de 8 a 10 minutos.
+**Pieza separada:** el pitch ejecutivo de 2 minutos no se incluye en esta
+cápsula. Tiene su propio guion en `../videos/GUION_PITCH.md` y lo narra Víctor.
+
 ## Cómo regenerar
 
 ```bash
@@ -131,5 +147,5 @@ desde `docs/evidencias/`; si se reemplaza una captura, revisar el encuadre.
 - Revisar la lámina 01 si se quiere usar una captura más reciente del mapa.
 - Si se graba la cápsula antes del EFT, reemplazar la captura de Grafana por una
   del día de la grabación.
-- Confirmar el reparto de voces con el equipo.
+- Reparto de voces definido: Víctor, Matías y David.
 - Exportar también a Google Slides si el jurado lo pide; el PPTX es la fuente.
