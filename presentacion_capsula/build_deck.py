@@ -413,7 +413,7 @@ add_header(slide, "Resultados", "Lo que está funcionando hoy",
 cards = [
     ("563 / 38", "zonas / comunas cubiertas", "38/38 comunas de la Región"),
     ("24.596", "celdas H3 resolución 8", "1.978 polígonos forestales"),
-    ("195 + 38", "pruebas backend + frontend", "2 omitidas · 79,7 % cobertura backend"),
+    ("233 + 38", "pruebas backend + frontend", "2 omitidas · 80,06 % cobertura backend"),
     ("0,875", "accuracy del modelo", "Macro F1 0,8644 · Weighted 0,8761"),
     ("blue", "blue-green activo", "sigrif-backend:fase2"),
     ("< 2 s", "p95 en la verificación", "health 200 · 563 zonas · stale=false"),
@@ -431,7 +431,7 @@ add_textbox(slide, 0.55, 6.05, 12.1, 0.32,
             "Verificación 29-11-2026 03:48 CLT · commit cf15259 · ingesta DMC hace 18 min · 0 alertas activas",
             10, TEXT, True)
 add_textbox(slide, 0.55, 6.38, 12.1, 0.3,
-            "La corrida final con pruebas de robustez y metamórficas reporta 197 aprobadas + 2 omitidas y 79,98 % de cobertura.",
+            "La línea base era 195 backend; la matriz ampliada de robustez y metamórficas llegó a 233 aprobadas + 2 omitidas y 80,06 % de cobertura.",
             9, MUTED)
 add_textbox(slide, 0.55, 6.66, 12.1, 0.22,
             "No se incluyen métricas de usuarios, ahorro ni impacto: no fueron medidas.",

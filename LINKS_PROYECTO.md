@@ -1,7 +1,8 @@
 # Enlaces del proyecto SIGRIF
 
 **Última verificación:** domingo 29-11-2026, 03:48 CLT
-**Commit verificado:** `cf15259`
+**Commit de producción verificado:** `cf15259` (imagen desplegada)
+**HEAD del repositorio:** `07ee9c0` (documentación y pruebas; no desplegado)
 **Responsable:** Equipo 7 · Matías Gutiérrez, David Larenas, Víctor Mena
 
 ## 1. Sistema desplegado (producción demostrativa)
@@ -31,6 +32,7 @@ SSM; no se publica.
 | Arquitectura arc42 | [`docs/arquitectura/ARQUITECTURA.md`](docs/arquitectura/ARQUITECTURA.md) |
 | Diagramas C4 (6 vistas) | [`docs/diagramas/README.md`](docs/diagramas/README.md) |
 | Evidencias de producto | [`docs/evidencias/README.md`](docs/evidencias/README.md) |
+| Informe de pruebas (10 pasos) | [`docs/pruebas/INFORME_PRUEBAS.md`](docs/pruebas/INFORME_PRUEBAS.md) |
 | Guiones de video | [`videos/README.md`](videos/README.md) |
 | Presentación 6 láminas | [`presentacion_capsula/README.md`](presentacion_capsula/README.md) |
 | Model card | [`ml/MODEL_CARD.md`](ml/MODEL_CARD.md) |
@@ -100,7 +102,7 @@ curl -sS https://sigrif-valparaiso.duckdns.org/api/v1/status
 curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://sigrif-valparaiso.duckdns.org/grafana/
 ```
 
-Resultados del 29-11-2026:
+Resultados del 29-11-2026 sobre la producción desplegada (`cf15259`):
 
 - `/` y `/mapa`: **200**.
 - `/docs` y `/openapi.json`: **200**.

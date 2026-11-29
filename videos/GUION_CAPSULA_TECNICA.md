@@ -163,10 +163,10 @@ operador. Nginx aplica TLS 1.2/1.3, HSTS, rate limit de 10 r/s y restringe
 secretos están en SSM, no en el repositorio. Los contenedores corren como
 usuario no root."
 
-"En calidad: **195 pruebas backend** en la medición de entrega, 2 omitidas,
-cobertura **79,7 %**; **38 pruebas frontend**. La corrida final con las pruebas
-de robustez y metamórficas llegó a **197 aprobadas + 2 omitidas** y **79,98 %**.
-El CI corre ruff, mypy, pytest, bandit y pip-audit."
+"En calidad: **195 pruebas backend** en la medición base, 2 omitidas, cobertura
+**79,7 %**; **38 pruebas frontend**. La verificación final, con la matriz
+ampliada de robustez y metamórficas, llegó a **233 aprobadas + 2 omitidas** y
+**80,06 %**. El CI corre ruff, mypy, pytest, bandit y pip-audit."
 
 "El deploy automático está preparado en `deploy.yml`, pero la organización
 bloquea OIDC por SCP. Por eso el job está desactivado y el despliegue se hace

@@ -71,10 +71,10 @@ no esté respaldado por el sistema real.
 ### 05 · Resultados
 
 - Título: **"Lo que está funcionando hoy"**.
-- Tarjetas: 563/38; 24.596 H3; **195 pruebas backend + 38 frontend** (2
-  omitidas, 79,7 %); accuracy 0,875; blue-green `blue`; p95 < 2 s.
-- Nota: la corrida final con robustez/metamórficas reporta **197 + 2 omitidas**
-  y **79,98 %**.
+- Tarjetas: 563/38; 24.596 H3; **233 pruebas backend + 38 frontend** (2
+  omitidas, 80,06 %); accuracy 0,875; blue-green `blue`; p95 < 2 s.
+- Nota: la línea base era **195 backend**; la matriz ampliada de robustez y
+  metamórficas llegó a **233 + 2 omitidas** y **80,06 %**.
 - Verificación: 29-11-2026 03:48 CLT, commit `cf15259`, 563 zonas, DMC hace 18
   min, 0 alertas activas.
 - Aviso: no se incluyen métricas de usuarios, ahorro ni impacto porque no fueron

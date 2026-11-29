@@ -45,7 +45,7 @@ ingesta usa la DMC cada 15 minutos, con Open-Meteo de respaldo."
 **Imagen:** Grafana, Swagger y diagrama de despliegue.
 
 **Voz:** "Está desplegado en AWS, en una **EC2 `t3.small` con Docker Compose**,
-no en ECS. Tiene Cognito con roles, TLS, blue-green, Prometheus/Grafana y **195
+no en ECS. Tiene Cognito con roles, TLS, blue-green, Prometheus/Grafana y **233
 pruebas backend más 38 frontend**. Es un prototipo académico: no reemplaza a
 CONAF ni a SENAPRED."
 

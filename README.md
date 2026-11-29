@@ -341,11 +341,12 @@ pnpm --dir frontend build
 make test-e2e               # requiere el stack levantado
 ```
 
-Medición de la entrega: **195 pruebas backend** (2 omitidas, cobertura
-**≈79,7 %**) y **38 pruebas frontend**. La corrida de verificación del
-29-11-2026 sobre el árbol de trabajo, que incluye los archivos nuevos de
-robustez y pruebas metamórficas, reporta **197 aprobadas + 2 omitidas** y
-**79,98 %** de cobertura. La cobertura mínima configurada es 60 %.
+Medición base de la entrega: **195 pruebas backend** (2 omitidas, cobertura
+**≈79,7 %**) y **38 pruebas frontend**. La verificación final del 29-11-2026,
+con la matriz ampliada de pruebas de robustez y metamórficas, reporta
+**233 aprobadas + 2 omitidas** y **80,06 %** de cobertura. La cobertura mínima
+configurada es 60 %. El detalle de la matriz de diez pasos está en
+[`docs/pruebas/INFORME_PRUEBAS.md`](docs/pruebas/INFORME_PRUEBAS.md).
 
 `make test-e2e` usa `SIGRIF_E2E=1`; si `AUTH_ENABLED=true`, define
 `SIGRIF_E2E_TOKEN` con un token de Cognito del grupo `operadores`.
@@ -455,6 +456,7 @@ desplegado** y no debe presentarse como la arquitectura activa.
 - [Arquitectura arc42](docs/arquitectura/ARQUITECTURA.md)
 - [Diagramas C4](docs/diagramas/README.md)
 - [Evidencias](docs/evidencias/README.md)
+- [Informe de pruebas](docs/pruebas/INFORME_PRUEBAS.md)
 - [Enlaces del proyecto](LINKS_PROYECTO.md)
 - [Guiones de video](videos/README.md)
 - [Presentación de 6 láminas](presentacion_capsula/README.md)

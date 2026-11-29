@@ -222,9 +222,9 @@ para producción, no claims de la demo.
 ## 11. Calidad, riesgos y límites
 
 **Pruebas:** 195 pruebas backend base (2 omitidas, cobertura ≈79,7 %) y 38
-frontend; la corrida del 29-11-2026, con las pruebas nuevas de robustez y
-metamórficas, reporta 197 aprobadas + 2 omitidas y 79,98 %. CI ejecuta ruff,
-mypy, pytest, bandit y pip-audit.
+frontend; la verificación final del 29-11-2026, con la matriz ampliada de
+robustez y metamórficas, reporta 233 aprobadas + 2 omitidas y 80,06 %. CI
+ejecuta ruff, mypy, pytest, bandit y pip-audit.
 
 | Riesgo | Impacto | Mitigación actual | Evolución |
 |---|---|---|---|
