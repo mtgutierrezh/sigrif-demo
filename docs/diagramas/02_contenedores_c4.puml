@@ -1,0 +1,58 @@
+@startuml
+!include <C4/C4_Container>
+
+title SIGRIF · Diagrama de contenedores C4 (despliegue real)
+
+Person(usuario, "Usuario ciudadano", "Consulta el riesgo de su comuna o sector.")
+Person(operador, "Operador SIGRIF", "Grupo Cognito operadores.")
+
+System_Boundary(host, "EC2 t3.small · Amazon Linux 2023 · Docker Compose") {
+  Container(nginx, "Nginx + frontend", "Nginx 1.27 + React 19/Vite", "Sirve la SPA, termina TLS, enruta /api, /docs, /health y /grafana. Limita a 10 r/s.")
+  Container(api, "API SIGRIF", "FastAPI 0.2.0 · Python 3.12", "API pública y AI Gateway. Autentica, valida, orquesta inferencia, persiste evaluaciones y genera reportes. Blue/green detrás de Nginx.")
+  Container(ia, "Servicio IA", "FastAPI + scikit-learn", "Random Forest, factores explicativos, OCR Bedrock y consumidor SQS en segundo plano.")
+  Container(ingest, "Ingesta meteorológica", "Python · cada 15 min", "DMC como fuente principal y Open-Meteo como respaldo. Publica lectura.creada.")
+  ContainerDb(db, "PostGIS", "PostgreSQL 16 + PostGIS 3.4", "563 zonas, celdas H3, lecturas, evaluaciones, alertas, acciones, fichas y notificaciones.")
+  Container(prometheus, "Prometheus", "Prometheus 2.54", "Scrape de API, IA y node-exporter cada 15 s.")
+  Container(grafana, "Grafana", "Grafana 11.2", "Dashboard SIGRIF · Operación, solo con sesión.")
+  Container(nodeexp, "node-exporter", "Prometheus node-exporter 1.8", "Métricas del host.")
+}
+
+System_Ext(cognito, "Amazon Cognito", "JWT RS256 y grupos usuarios/operadores.")
+System_Ext(sns, "Amazon SNS", "Tópicos sigrif-prod-datos y sigrif-prod-alerts.")
+System_Ext(sqs, "Amazon SQS", "sigrif-prod-lecturas + DLQ, reintentos máx. 3.")
+System_Ext(s3, "Amazon S3", "Artefacto del modelo y bundles de despliegue. Bucket privado y cifrado.")
+System_Ext(bedrock, "Amazon Bedrock", "amazon.nova-lite-v1:0 para OCR.")
+System_Ext(dmc, "DMC · Red EMA", "Lecturas meteorológicas.")
+System_Ext(openmeteo, "Open-Meteo", "Respaldo meteorológico.")
+System_Ext(cloudwatch, "Amazon CloudWatch", "Logs de contenedores y alarmas de CPU/status check.")
+
+Rel(usuario, nginx, "Usa la SPA y la API", "HTTPS")
+Rel(operador, nginx, "Opera el sistema", "HTTPS")
+Rel(usuario, cognito, "Login OIDC", "HTTPS")
+Rel(operador, cognito, "Login OIDC", "HTTPS")
+
+Rel(nginx, api, "Proxy /api, /docs, /health", "HTTP")
+Rel(nginx, grafana, "Proxy /grafana/", "HTTP")
+Rel(api, db, "Lee y escribe", "SQL")
+Rel(api, ia, "POST /predict y /ocr", "HTTP")
+Rel(api, cognito, "Valida JWT con JWKS", "HTTPS")
+Rel(api, sns, "Publica alertas Alto", "AWS API")
+
+Rel(ingest, dmc, "Descarga lecturas", "HTTPS")
+Rel(ingest, openmeteo, "Respaldo", "HTTPS")
+Rel(ingest, db, "Persiste lecturas y corridas", "SQL")
+Rel(ingest, sns, "Publica lectura.creada", "AWS API")
+Rel(sns, sqs, "Suscripción SQS", "AWS")
+Rel(sqs, ia, "Consume lecturas", "AWS API")
+Rel(ia, db, "Persiste evaluaciones", "SQL")
+Rel(ia, bedrock, "OCR Nova Lite", "AWS API")
+Rel(ia, s3, "Descarga artefacto al iniciar", "AWS API")
+
+Rel(prometheus, api, "Scrape /metrics", "HTTP")
+Rel(prometheus, ia, "Scrape /metrics", "HTTP")
+Rel(prometheus, nodeexp, "Scrape /metrics", "HTTP")
+Rel(grafana, prometheus, "Consulta PromQL", "HTTP")
+Rel(api, cloudwatch, "Logs (api, ia, nginx, db, ingest)", "awslogs")
+
+LAYOUT_LEFT_RIGHT()
+@enduml

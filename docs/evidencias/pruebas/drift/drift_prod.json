@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-29T07:18:37.864540+00:00",
+  "source": "GET https://sigrif-valparaiso.duckdns.org/api/v1/ops/drift",
+  "method": "PSI con 200 lecturas recientes contra baseline de entrenamiento",
+  "thresholds": {
+    "estable": "PSI < 0.10",
+    "moderada": "0.10 <= PSI < 0.25",
+    "deriva": "PSI >= 0.25",
+    "insuficiente": "< 30 muestras"
+  },
+  "features": [
+    {
+      "feature": "temperature",
+      "psi": 10.8669,
+      "status": "deriva",
+      "baseline_mean": 22.483,
+      "current_mean": 16.4703,
+      "samples": 200
+    },
+    {
+      "feature": "humidity",
+      "psi": 11.5512,
+      "status": "deriva",
+      "baseline_mean": 49.198,
+      "current_mean": 95.9346,
+      "samples": 200
+    },
+    {
+      "feature": "wind_speed",
+      "psi": 11.5512,
+      "status": "deriva",
+      "baseline_mean": 40.1193,
+      "current_mean": 1.9992,
+      "samples": 200
+    },
+    {
+      "feature": "vegetation",
+      "psi": 4.1605,
+      "status": "deriva",
+      "baseline_mean": 0.5,
+      "current_mean": 0.1063,
+      "samples": 200
+    },
+    {
+      "feature": "historical_fires",
+      "psi": 1.2118,
+      "status": "deriva",
+      "baseline_mean": 7.3823,
+      "current_mean": 9.745,
+      "samples": 200
+    },
+    {
+      "feature": "slope",
+      "psi": 8.9544,
+      "status": "deriva",
+      "baseline_mean": 22.9934,
+      "current_mean": 2.6792,
+      "samples": 200
+    }
+  ],
+  "status_counts": {
+    "deriva": 6
+  },
+  "interpretation": "El dataset operativo es sintético y la ingesta usa clima real; PSI alto es esperado y limita el uso operativo."
+}

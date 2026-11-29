@@ -1,0 +1,17 @@
+# S3 privado · 2026-11-29T06:55:59Z
+Bucket: sigrif-prod-434661699063-bc3d3b00
+
+$ curl -sS -o /dev/null -w '%{http_code}' https://sigrif-prod-434661699063-bc3d3b00.s3.us-east-2.amazonaws.com/
+HTTP 403
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>6Y5F12JB36ZRZWBF</RequestId><HostId>+ygY7Zgfj9qpffIxTZhzxxZQmOxT02ueVZ2Cb1+XsH+shhEXmO8HUlh8o0rom2uzvIxltnHhR0Q=</HostId></Error>
+
+$ curl ... /?policy
+HTTP 403
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>6Y58A8KES4P9JT88</RequestId><HostId>39lSJpd+ut8YFXQC/TZOyoj71JJjerG6cWOaEzOMlJmUJfNfFj53sQC9UmuxPhcjlpZ8I82QpT5JiSH+iDd8909hiQi/fmq4</HostId></Error>
+
+$ curl ... /no-existe.txt
+HTTP 403
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>GGW84N7JXRAE2G3J</RequestId><HostId>bFEsOz6FlD0tEByx4ZWmIws9AD6JJKXF+WOxO5oxI1CTJpUdqKmZjyUhcow3jyY+fQJ0WoPkAfn2UTgk/WphKrcC3fe61efs</HostId></Error>

@@ -1,0 +1,48 @@
+temperature  subir 5 C          base=0.253976 despues=0.323994 delta=+0.070018 negativos=8.1% caida_max=-0.016563
+humidity     bajar 10 pp        base=0.253976 despues=0.283887 delta=+0.029911 negativos=11.2% caida_max=-0.019316
+wind_speed   subir 10 km/h      base=0.253976 despues=0.287793 delta=+0.033817 negativos=11.9% caida_max=-0.019571
+vegetation   subir 0.10         base=0.253976 despues=0.282266 delta=+0.028289 negativos=10.0% caida_max=-0.020021
+{
+  "generated_at": "2026-11-29T07:10:48.494500+00:00",
+  "sample_size": 160,
+  "seed": 20261129,
+  "base_mean_alto": 0.253976,
+  "cases": [
+    {
+      "feature": "temperature",
+      "description": "subir 5 C",
+      "mean_after": 0.323994,
+      "mean_delta": 0.070018,
+      "negative_fraction": 0.0813,
+      "max_drop": -0.016563,
+      "max_gain": 0.405491
+    },
+    {
+      "feature": "humidity",
+      "description": "bajar 10 pp",
+      "mean_after": 0.283887,
+      "mean_delta": 0.029911,
+      "negative_fraction": 0.1125,
+      "max_drop": -0.019316,
+      "max_gain": 0.204242
+    },
+    {
+      "feature": "wind_speed",
+      "description": "subir 10 km/h",
+      "mean_after": 0.287793,
+      "mean_delta": 0.033817,
+      "negative_fraction": 0.1187,
+      "max_drop": -0.019571,
+      "max_gain": 0.326113
+    },
+    {
+      "feature": "vegetation",
+      "description": "subir 0.10",
+      "mean_after": 0.282266,
+      "mean_delta": 0.028289,
+      "negative_fraction": 0.1,
+      "max_drop": -0.020021,
+      "max_gain": 0.210338
+    }
+  ]
+}

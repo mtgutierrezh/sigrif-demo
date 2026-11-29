@@ -1,0 +1,13 @@
+# Endpoint /api/v1/zones · 2026-11-29T07:17Z
+# El listado completo incluye geometrías de 563 zonas.
+
+$ curl -sS -m 60 -o /tmp/zones.json -w 'HTTP %{http_code} | %{size_download} B | %{time_total}s\n' \
+    https://sigrif-valparaiso.duckdns.org/api/v1/zones
+HTTP 200 | 9188982 B | 20.244450s
+
+# Intento previo dentro de scripts/verify_integration.py con timeout 40 s:
+# la respuesta superó el proxy_read_timeout de 30 s de Nginx y llegó 504.
+# Se reemplazó esa consulta por /api/v1/zones/options (563 zonas, 131 KB, 1,2 s).
+
+# Lectura: el endpoint público entrega 9,2 MB y tarda ~20 s. No es apto para
+# clientes móviles ni para el arranque del mapa; la interfaz usa /zones/options.

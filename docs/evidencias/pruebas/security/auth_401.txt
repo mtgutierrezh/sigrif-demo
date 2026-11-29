@@ -1,0 +1,9 @@
+# Autenticación y autorización · 2026-11-29T06:53:50Z
+
+## Sin token
+GET /api/v1/ops/overview -> HTTP 401
+{"detail":"Token requerido"}
+
+## Token manipulado
+GET /api/v1/ops/overview -> HTTP 401
+{"detail":"Token inválido"}

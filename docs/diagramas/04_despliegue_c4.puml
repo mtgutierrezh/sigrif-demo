@@ -1,0 +1,71 @@
+@startuml
+!include <C4/C4_Deployment>
+
+title SIGRIF · Diagrama de despliegue C4 (AWS us-east-2)
+
+Person(usuario, "Usuario / operador", "Navegador con HTTPS.")
+
+Deployment_Node(dns, "DuckDNS + Let's Encrypt", "DNS dinámico y TLS") {
+  Container(duckdns, "sigrif-valparaiso.duckdns.org", "DuckDNS", "Actualiza la IP cada 5 min.")
+  Container(certbot, "Certbot", "Let's Encrypt", "Certificado y renovación.")
+}
+
+Deployment_Node(aws, "AWS · us-east-2", "Infraestructura del prototipo") {
+  Deployment_Node(vpc, "VPC default · subred pública", "Sin NAT") {
+    Deployment_Node(ec2, "EC2 t3.small", "Amazon Linux 2023 · 20 GB gp3 cifrado") {
+      Container(nginx, "Nginx", "nginx:1.27-alpine", "80/443, TLS, rate limit, SPA y proxy.")
+      Container(api_blue, "API blue (activo)", "sigrif-backend:fase2", "FastAPI en :8000.")
+      Container(api_green, "API green (standby)", "sigrif-backend:<tag>", "FastAPI en :8000.")
+      Container(ia, "Servicio IA", "sigrif-backend", "FastAPI en :8001 + consumidor SQS.")
+      Container(ingest, "Ingesta", "sigrif-backend", "Cada 15 min.")
+      ContainerDb(db, "PostGIS", "postgis/postgis:16-3.4", "Volumen pgdata en el EBS.")
+      Container(prometheus, "Prometheus", "prom/prometheus:v2.54.1", "Retención 7 días.")
+      Container(grafana, "Grafana", "grafana/grafana:11.2.0", "Solo usuarios autenticados.")
+      Container(nodeexp, "node-exporter", "prom/node-exporter:v1.8.2", "Métricas del host.")
+    }
+    Container(eip, "Elastic IP", "AWS", "IP pública estable.")
+  }
+
+  Container(ssm, "SSM Session Manager", "AWS", "Administración sin SSH, fuera de la VPC.")
+
+  Deployment_Node(managed, "Servicios administrados", "Fuera de la instancia") {
+    Container(cognito, "Cognito", "User pool + grupos", "usuarios / operadores.")
+    Container(sns, "SNS", "2 tópicos", "sigrif-prod-datos y sigrif-prod-alerts.")
+    Container(sqs, "SQS", "Cola + DLQ", "sigrif-prod-lecturas.")
+    Container(s3, "S3", "Bucket privado", "Modelo y bundles; SSE y versionado.")
+    Container(bedrock, "Bedrock", "Nova Lite", "OCR.")
+    Container(cloudwatch, "CloudWatch", "Logs + alarmas", "5 log groups, CPU y status check.")
+    Container(budgets, "AWS Budgets", "Opcional", "Aviso al 80 % y 100 %.")
+  }
+}
+
+Deployment_Node(github, "GitHub", "CI/CD") {
+  Container(actions, "GitHub Actions", "ci.yml / deploy.yml", "Calidad, build y despliegue preparado.")
+  Container(ghcr, "GHCR", "Imágenes OCI", "backend y nginx.")
+}
+
+Rel(usuario, duckdns, "Resuelve el dominio", "DNS")
+Rel(usuario, nginx, "HTTPS 443", "HTTPS")
+Rel(duckdns, eip, "Apunta a", "DNS")
+Rel(eip, nginx, "NAT", "")
+Rel(nginx, api_blue, "Upstream activo", "HTTP")
+Rel(nginx, api_green, "Upstream standby", "HTTP")
+Rel(api_blue, db, "SQL", "TCP 5432")
+Rel(api_blue, ia, "HTTP", "TCP 8001")
+Rel(ingest, db, "SQL", "TCP 5432")
+Rel(ingest, sns, "Publica", "AWS API")
+Rel(sns, sqs, "Entrega", "AWS")
+Rel(sqs, ia, "Consume", "AWS API")
+Rel(api_blue, cognito, "JWKS", "HTTPS")
+Rel(api_blue, sns, "Alertas", "AWS API")
+Rel(ia, bedrock, "OCR", "AWS API")
+Rel(ia, s3, "Modelo", "AWS API")
+Rel(actions, ghcr, "Publica imágenes", "HTTPS")
+Rel(actions, s3, "Sube bundle", "AWS API")
+Rel(actions, ssm, "Deploy si DEPLOY_ENABLED=true", "AWS API")
+Rel(ssm, ec2, "Session Manager", "AWS")
+Rel(ec2, cloudwatch, "Logs", "awslogs")
+Rel(budgets, cloudwatch, "Avisos", "AWS")
+
+LAYOUT_LEFT_RIGHT()
+@enduml

@@ -1,0 +1,38 @@
+SIGRIF · verificación de URLs públicas
+Fecha: 2026-11-29 03:48:00 -03
+Commit: cf15259
+
+https://sigrif-valparaiso.duckdns.org/
+  HTTP 200 · text/html
+
+https://sigrif-valparaiso.duckdns.org/mapa
+  HTTP 200 · text/html
+
+https://sigrif-valparaiso.duckdns.org/docs
+  HTTP 200 · text/html; charset=utf-8
+
+https://sigrif-valparaiso.duckdns.org/openapi.json
+  HTTP 200 · application/json
+
+https://sigrif-valparaiso.duckdns.org/health
+  HTTP 200 · application/json
+  {"status":"ok"}
+
+https://sigrif-valparaiso.duckdns.org/api/v1/version
+  HTTP 200 · application/json
+  {"api_version":"0.2.0","model_version":"random-forest-0.2.0","app_color":"blue"}
+
+https://sigrif-valparaiso.duckdns.org/api/v1/status
+  HTTP 200 · application/json
+  {"zones":563,"last_ingest":"2026-11-29T06:30:00Z","model_version":"random-forest-0.2.0","p95_ms":1689.38,"window":500,"last_source":"dmc","freshness_minutes":18.1,"stale":false,"active_alerts":0}
+
+https://sigrif-valparaiso.duckdns.org/api/v1/zones
+  HTTP 200 · application/json
+
+https://sigrif-valparaiso.duckdns.org/grafana/
+  HTTP 302 · text/html; charset=utf-8
+
+https://github.com/mtgutierrezh/sigrif-demo
+  HTTP 200 · text/html; charset=utf-8
+
+Nota: /grafana/ responde 302 hacia /grafana/login; es el comportamiento esperado sin sesión.

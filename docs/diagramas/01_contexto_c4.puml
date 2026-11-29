@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Context>
+
+title SIGRIF · Diagrama de contexto C4
+
+Person(usuario, "Usuario ciudadano", "Consulta el mapa público, zonas, riesgo e historial.")
+Person(operador, "Operador SIGRIF", "Evalúa escenarios, simula lecturas, gestiona alertas, descarga reportes y digitaliza fichas de terreno.")
+
+System(sigrif, "SIGRIF", "Sistema de riesgo de incendios forestales para la Región de Valparaíso. Entrega priorización territorial y prescripción operativa; no reemplaza a CONAF ni SENAPRED.")
+
+System_Ext(dmc, "DMC · Red EMA", "Lecturas meteorológicas reales de estaciones. Fuente principal de la ingesta cada 15 minutos.")
+System_Ext(openmeteo, "Open-Meteo", "Respaldo meteorológico cuando la DMC no entrega datos utilizables.")
+System_Ext(conaf, "CONAF / IDE Chile", "Catastro de uso de suelo y vegetación 2019, incendios históricos 2010–2025 y límites comunales.")
+System_Ext(cognito, "Amazon Cognito", "User pool, hosted UI y grupos usuarios/operadores. Emite JWT RS256.")
+System_Ext(bedrock, "Amazon Bedrock", "OCR de fichas de terreno con el modelo amazon.nova-lite-v1:0.")
+System_Ext(bus, "AWS SNS + SQS", "Bus de eventos lectura.creada y notificaciones de alerta. Cola con DLQ.")
+
+Rel(usuario, sigrif, "Consulta mapa, zonas, riesgo e historial", "HTTPS")
+Rel(operador, sigrif, "Opera simulación, alertas, reportes y OCR", "HTTPS")
+Rel(usuario, cognito, "Inicia sesión", "OIDC / PKCE")
+Rel(operador, cognito, "Inicia sesión", "OIDC / PKCE")
+Rel(sigrif, cognito, "Valida tokens contra JWKS", "HTTPS")
+Rel(sigrif, dmc, "Descarga lecturas meteorológicas cada 15 min", "HTTPS")
+Rel(sigrif, openmeteo, "Consulta respaldo meteorológico", "HTTPS")
+Rel(sigrif, conaf, "Carga capas estáticas de combustible e incendios", "Batch")
+Rel(sigrif, bedrock, "Extrae texto de fichas con Nova Lite", "AWS API")
+Rel(sigrif, bus, "Publica lectura.creada y alertas de nivel Alto", "AWS API")
+
+LAYOUT_WITH_LEGEND()
+@enduml

@@ -1,0 +1,24 @@
+# Verificación de separación temporal en código · 2026-11-29T07:01:33Z
+
+$ grep -n 'for target_index in range' -A6 scripts/crispdm_real_model.py
+1026:    for target_index in range(1, len(seasons)):
+1027-        season = seasons[target_index]
+1028-        prior_seasons = seasons[:target_index]
+1029-        prior_season = prior_seasons[-1]
+1030-        for zone in zones:
+1031-            prior_n = [counts[(zone.index, item)]["n"] for item in prior_seasons]
+1032-            prior_area = [counts[(zone.index, item)]["area_ha"] for item in prior_seasons]
+
+$ grep -n 'TARGET: 1 if counts' -B2 -A2 scripts/crispdm_real_model.py
+1105-                / (len(comuna_members) * len(prior_seasons)),
+1106-                "n_fires_target": int(counts[(zone.index, season)]["n"]),
+1107:                TARGET: 1 if counts[(zone.index, season)]["n"] > 0 else 0,
+1108-            }
+1109-            row.update(climate_values)
+
+$ grep -n 'historical_fires' scripts/crispdm_real_model.py
+2758:        "contra la climatología 1991-2020. No se usa `historical_fires`, `incendios_*` ni ningún "
+3144:            "no historical_fires, incendios_temporadas, incendios_ultima_temporada or "
+
+$ grep -n 'prior_seasons = seasons' scripts/crispdm_real_model.py
+1028:        prior_seasons = seasons[:target_index]

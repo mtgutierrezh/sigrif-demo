@@ -1,0 +1,645 @@
+{
+  "generated_at": "2026-11-29T07:18:37.864540+00:00",
+  "base_url": "https://sigrif-valparaiso.duckdns.org",
+  "cognito": {
+    "region": "us-east-2",
+    "user_pool_id": "us-east-2_rfZfTr0dl",
+    "client_id": "7d1mqes31pa7bos7ujtn2no1vf",
+    "auth_source": "USER_PASSWORD_AUTH",
+    "token_use": "access",
+    "groups": [
+      "operadores"
+    ],
+    "expires_in_seconds": 3600,
+    "jwks_status": 200,
+    "jwks_keys": 2
+  },
+  "checks": {
+    "health_ok": true,
+    "status_ok": true,
+    "api_postgis_zones_consistent": true,
+    "ia_ok": true,
+    "postgis_ok": true,
+    "sqs_ok": true,
+    "cognito_token_ok": true,
+    "cognito_jwks_ok": true,
+    "services_all_ok": true,
+    "model_info_ok": true,
+    "drift_present": true,
+    "queue_depth_present": true
+  },
+  "public": {
+    "health": {
+      "path": "/health",
+      "status": 200,
+      "latency_ms": 541.14,
+      "content_type": "application/json",
+      "body": {
+        "status": "ok"
+      }
+    },
+    "version": {
+      "path": "/api/v1/version",
+      "status": 200,
+      "latency_ms": 174.61,
+      "content_type": "application/json",
+      "body": {
+        "api_version": "0.2.0",
+        "model_version": "random-forest-0.2.0",
+        "app_color": "blue"
+      }
+    },
+    "status": {
+      "path": "/api/v1/status",
+      "status": 200,
+      "latency_ms": 377.31,
+      "content_type": "application/json",
+      "body": {
+        "zones": 563,
+        "last_ingest": "2026-11-29T07:00:00Z",
+        "model_version": "random-forest-0.2.0",
+        "p95_ms": 539.91,
+        "window": 500,
+        "last_source": "dmc",
+        "freshness_minutes": 18.6,
+        "stale": false,
+        "active_alerts": 0
+      }
+    },
+    "zone_options": {
+      "path": "/api/v1/zones/options",
+      "status": 200,
+      "latency_ms": 413.27,
+      "content_type": "application/json",
+      "body_summary": {
+        "type": "list",
+        "count": 563
+      }
+    },
+    "cells": {
+      "path": "/api/v1/cells?limit=5",
+      "status": 200,
+      "latency_ms": 446.72,
+      "content_type": "application/json",
+      "body_summary": {
+        "type": "FeatureCollection",
+        "features": 5,
+        "meta": null
+      }
+    }
+  },
+  "operator": {
+    "services": {
+      "path": "/api/v1/ops/services",
+      "status": 200,
+      "latency_ms": 633.46,
+      "content_type": "application/json",
+      "body": {
+        "checked_at": "2026-11-29T07:18:40.009155Z",
+        "status": "ok",
+        "services": [
+          {
+            "key": "api",
+            "label": "API",
+            "status": "ok",
+            "detail": "FastAPI en línea · p95 538 ms"
+          },
+          {
+            "key": "ia",
+            "label": "IA",
+            "status": "ok",
+            "detail": "Servicio de IA disponible · modelo random-forest-0.2.0"
+          },
+          {
+            "key": "postgis",
+            "label": "PostGIS",
+            "status": "ok",
+            "detail": "PostGIS 3.4 USE_GEOS=1 USE_PROJ=1 USE_STATS=1"
+          },
+          {
+            "key": "sqs",
+            "label": "SQS",
+            "status": "ok",
+            "detail": "0 mensajes pendientes"
+          },
+          {
+            "key": "ingesta",
+            "label": "Ingesta",
+            "status": "ok",
+            "detail": "auto: 563/563 zonas · inicio 2026-11-29T07:13:30.442762+00:00"
+          },
+          {
+            "key": "frescura",
+            "label": "Frescura",
+            "status": "ok",
+            "detail": "19 min desde la última lectura"
+          }
+        ],
+        "queue_depth": 0,
+        "last_ingest": "2026-11-29T07:00:00Z",
+        "freshness_minutes": 18.7,
+        "stale": false
+      }
+    },
+    "overview": {
+      "path": "/api/v1/ops/overview",
+      "status": 200,
+      "latency_ms": 545.61,
+      "content_type": "application/json",
+      "body": {
+        "zones": 563,
+        "risk_counts": {
+          "Bajo": 563,
+          "Medio": 0,
+          "Alto": 0
+        },
+        "sources": {
+          "dmc": 673288,
+          "manual": 8,
+          "open_meteo": 1405
+        },
+        "last_ingest": "2026-11-29T07:00:00Z",
+        "last_source": "dmc",
+        "freshness_minutes": 18.7,
+        "stale": false,
+        "active_alerts": 0,
+        "queue_depth": 0,
+        "model_version": "random-forest-0.2.0",
+        "p95_ms": 538.38,
+        "drift": [
+          {
+            "feature": "temperature",
+            "psi": 10.8669,
+            "status": "deriva",
+            "baseline_mean": 22.483,
+            "current_mean": 16.4703,
+            "samples": 200
+          },
+          {
+            "feature": "humidity",
+            "psi": 11.5512,
+            "status": "deriva",
+            "baseline_mean": 49.198,
+            "current_mean": 95.9346,
+            "samples": 200
+          },
+          {
+            "feature": "wind_speed",
+            "psi": 11.5512,
+            "status": "deriva",
+            "baseline_mean": 40.1193,
+            "current_mean": 1.9992,
+            "samples": 200
+          },
+          {
+            "feature": "vegetation",
+            "psi": 4.1605,
+            "status": "deriva",
+            "baseline_mean": 0.5,
+            "current_mean": 0.1063,
+            "samples": 200
+          },
+          {
+            "feature": "historical_fires",
+            "psi": 1.2118,
+            "status": "deriva",
+            "baseline_mean": 7.3823,
+            "current_mean": 9.745,
+            "samples": 200
+          },
+          {
+            "feature": "slope",
+            "psi": 8.9544,
+            "status": "deriva",
+            "baseline_mean": 22.9934,
+            "current_mean": 2.6792,
+            "samples": 200
+          }
+        ],
+        "last_ingestion": {
+          "id": 1496,
+          "provider": "auto",
+          "status": "ok",
+          "started_at": "2026-11-29T07:13:30.442762Z",
+          "finished_at": "2026-11-29T07:14:10.655601Z",
+          "zones_total": 563,
+          "zones_ok": 563,
+          "zones_failed": 0,
+          "message": "dmc=562; open_meteo=1",
+          "duration_ms": 40212
+        }
+      }
+    },
+    "drift": {
+      "path": "/api/v1/ops/drift",
+      "status": 200,
+      "latency_ms": 286.69,
+      "content_type": "application/json",
+      "body": [
+        {
+          "feature": "temperature",
+          "psi": 10.8669,
+          "status": "deriva",
+          "baseline_mean": 22.483,
+          "current_mean": 16.4703,
+          "samples": 200
+        },
+        {
+          "feature": "humidity",
+          "psi": 11.5512,
+          "status": "deriva",
+          "baseline_mean": 49.198,
+          "current_mean": 95.9346,
+          "samples": 200
+        },
+        {
+          "feature": "wind_speed",
+          "psi": 11.5512,
+          "status": "deriva",
+          "baseline_mean": 40.1193,
+          "current_mean": 1.9992,
+          "samples": 200
+        },
+        {
+          "feature": "vegetation",
+          "psi": 4.1605,
+          "status": "deriva",
+          "baseline_mean": 0.5,
+          "current_mean": 0.1063,
+          "samples": 200
+        },
+        {
+          "feature": "historical_fires",
+          "psi": 1.2118,
+          "status": "deriva",
+          "baseline_mean": 7.3823,
+          "current_mean": 9.745,
+          "samples": 200
+        },
+        {
+          "feature": "slope",
+          "psi": 8.9544,
+          "status": "deriva",
+          "baseline_mean": 22.9934,
+          "current_mean": 2.6792,
+          "samples": 200
+        }
+      ]
+    },
+    "model": {
+      "path": "/api/v1/model",
+      "status": 200,
+      "latency_ms": 382.17,
+      "content_type": "application/json",
+      "body": {
+        "version": "random-forest-0.2.0",
+        "features": [
+          "temperature",
+          "humidity",
+          "wind_speed",
+          "vegetation",
+          "historical_fires",
+          "slope"
+        ],
+        "labels": [
+          "Bajo",
+          "Medio",
+          "Alto"
+        ],
+        "trained_at": "2026-11-04T04:25:07.678086+00:00",
+        "dataset_hash": "48da94a8e80d7fb0aaeced3f1b60f9bafa9f042e06b33e66b8969cb6662a7fdf",
+        "metrics": {
+          "accuracy": 0.875,
+          "macro_f1": 0.8644,
+          "weighted_f1": 0.8761,
+          "precision_per_class": {
+            "Bajo": 0.848,
+            "Medio": 0.9263,
+            "Alto": 0.7721
+          },
+          "recall_per_class": {
+            "Bajo": 0.9138,
+            "Medio": 0.8626,
+            "Alto": 0.875
+          },
+          "f1_per_class": {
+            "Bajo": 0.8797,
+            "Medio": 0.8933,
+            "Alto": 0.8203
+          },
+          "support_per_class": {
+            "Bajo": 116,
+            "Medio": 364,
+            "Alto": 120
+          },
+          "confusion_matrix": [
+            [
+              106,
+              10,
+              0
+            ],
+            [
+              19,
+              314,
+              31
+            ],
+            [
+              0,
+              15,
+              105
+            ]
+          ],
+          "classification_report": {
+            "Bajo": {
+              "precision": 0.848,
+              "recall": 0.9137931034482759,
+              "f1-score": 0.8796680497925311,
+              "support": 116.0
+            },
+            "Medio": {
+              "precision": 0.9262536873156342,
+              "recall": 0.8626373626373627,
+              "f1-score": 0.8933143669985776,
+              "support": 364.0
+            },
+            "Alto": {
+              "precision": 0.7720588235294118,
+              "recall": 0.875,
+              "f1-score": 0.8203125,
+              "support": 120.0
+            },
+            "accuracy": 0.875,
+            "macro avg": {
+              "precision": 0.8487708369483485,
+              "recall": 0.8838101553618795,
+              "f1-score": 0.8644316389303696,
+              "support": 600.0
+            },
+            "weighted avg": {
+              "precision": 0.8802856683440339,
+              "recall": 0.875,
+              "f1-score": 0.876075705605693,
+              "support": 600.0
+            }
+          },
+          "roc_auc_ovr": 0.9729,
+          "train_size": 2400,
+          "test_size": 600,
+          "dataset_size": 3000,
+          "seed": 42,
+          "cross_validation": {
+            "folds": 5,
+            "metric": "f1_macro",
+            "scores": [
+              0.8575,
+              0.8659,
+              0.8916,
+              0.883,
+              0.8822
+            ],
+            "mean": 0.876,
+            "std": 0.0124
+          }
+        },
+        "feature_importance": [
+          {
+            "feature": "temperature",
+            "label": "Temperatura",
+            "importance": 0.3705
+          },
+          {
+            "feature": "humidity",
+            "label": "Humedad relativa",
+            "importance": 0.1647
+          },
+          {
+            "feature": "vegetation",
+            "label": "Vegetación combustible",
+            "importance": 0.1498
+          },
+          {
+            "feature": "wind_speed",
+            "label": "Velocidad del viento",
+            "importance": 0.1493
+          },
+          {
+            "feature": "slope",
+            "label": "Pendiente",
+            "importance": 0.0891
+          },
+          {
+            "feature": "historical_fires",
+            "label": "Incendios históricos",
+            "importance": 0.0766
+          }
+        ],
+        "source": "artifact"
+      }
+    },
+    "alerts": {
+      "path": "/api/v1/alerts/summary",
+      "status": 200,
+      "latency_ms": 278.66,
+      "content_type": "application/json",
+      "body": {
+        "total": 4,
+        "nueva": 4,
+        "en_revision": 0,
+        "cerrada": 0
+      }
+    },
+    "notifications": {
+      "path": "/api/v1/notifications/summary",
+      "status": 200,
+      "latency_ms": 286.69,
+      "content_type": "application/json",
+      "body": {
+        "total": 1440,
+        "unread": 1439
+      }
+    },
+    "evaluations": {
+      "path": "/api/v1/evaluations?limit=5",
+      "status": 200,
+      "latency_ms": 235.65,
+      "content_type": "application/json",
+      "body": [
+        {
+          "id": 674701,
+          "zone_id": 557,
+          "zone_name": "Casablanca",
+          "comuna": "Casablanca",
+          "risk_level": "Bajo",
+          "risk_score": 0.0,
+          "model_version": "random-forest-0.2.0",
+          "source": "dmc",
+          "created_at": "2026-11-29T07:18:11.048540Z",
+          "created_by": "ingest",
+          "prescription_count": 2
+        },
+        {
+          "id": 674700,
+          "zone_id": 550,
+          "zone_name": "Rocas de Santo Domingo · D1-Z3",
+          "comuna": "Santo Domingo",
+          "risk_level": "Bajo",
+          "risk_score": 0.0,
+          "model_version": "random-forest-0.2.0",
+          "source": "dmc",
+          "created_at": "2026-11-29T07:18:10.909982Z",
+          "created_by": "ingest",
+          "prescription_count": 2
+        },
+        {
+          "id": 674699,
+          "zone_id": 540,
+          "zone_name": "Llo Lleo",
+          "comuna": "San Antonio",
+          "risk_level": "Bajo",
+          "risk_score": 0.0,
+          "model_version": "random-forest-0.2.0",
+          "source": "dmc",
+          "created_at": "2026-11-29T07:18:10.746355Z",
+          "created_by": "ingest",
+          "prescription_count": 2
+        },
+        {
+          "id": 674698,
+          "zone_id": 539,
+          "zone_name": "Barrancas · D5-Z4",
+          "comuna": "San Antonio",
+          "risk_level": "Bajo",
+          "risk_score": 0.0,
+          "model_version": "random-forest-0.2.0",
+          "source": "dmc",
+          "created_at": "2026-11-29T07:18:10.581422Z",
+          "created_by": "ingest",
+          "prescription_count": 2
+        },
+        {
+          "id": 674697,
+          "zone_id": 561,
+          "zone_name": "Condominio Los Viñedos",
+          "comuna": "Casablanca",
+          "risk_level": "Bajo",
+          "risk_score": 0.0,
+          "model_version": "random-forest-0.2.0",
+          "source": "dmc",
+          "created_at": "2026-11-29T07:18:10.323794Z",
+          "created_by": "ingest",
+          "prescription_count": 2
+        }
+      ]
+    }
+  },
+  "summary": {
+    "zones": 563,
+    "zone_count_api": 563,
+    "zone_options": 563,
+    "model_version": "random-forest-0.2.0",
+    "last_ingest": "2026-11-29T07:00:00Z",
+    "last_source": "dmc",
+    "freshness_minutes": 18.6,
+    "stale": false,
+    "active_alerts": 0,
+    "sources": {
+      "dmc": 673288,
+      "manual": 8,
+      "open_meteo": 1405
+    },
+    "queue_depth": 0,
+    "services": [
+      {
+        "key": "api",
+        "status": "ok",
+        "detail": "FastAPI en línea · p95 538 ms"
+      },
+      {
+        "key": "ia",
+        "status": "ok",
+        "detail": "Servicio de IA disponible · modelo random-forest-0.2.0"
+      },
+      {
+        "key": "postgis",
+        "status": "ok",
+        "detail": "PostGIS 3.4 USE_GEOS=1 USE_PROJ=1 USE_STATS=1"
+      },
+      {
+        "key": "sqs",
+        "status": "ok",
+        "detail": "0 mensajes pendientes"
+      },
+      {
+        "key": "ingesta",
+        "status": "ok",
+        "detail": "auto: 563/563 zonas · inicio 2026-11-29T07:13:30.442762+00:00"
+      },
+      {
+        "key": "frescura",
+        "status": "ok",
+        "detail": "19 min desde la última lectura"
+      }
+    ],
+    "drift": [
+      {
+        "feature": "temperature",
+        "psi": 10.8669,
+        "status": "deriva",
+        "baseline_mean": 22.483,
+        "current_mean": 16.4703,
+        "samples": 200
+      },
+      {
+        "feature": "humidity",
+        "psi": 11.5512,
+        "status": "deriva",
+        "baseline_mean": 49.198,
+        "current_mean": 95.9346,
+        "samples": 200
+      },
+      {
+        "feature": "wind_speed",
+        "psi": 11.5512,
+        "status": "deriva",
+        "baseline_mean": 40.1193,
+        "current_mean": 1.9992,
+        "samples": 200
+      },
+      {
+        "feature": "vegetation",
+        "psi": 4.1605,
+        "status": "deriva",
+        "baseline_mean": 0.5,
+        "current_mean": 0.1063,
+        "samples": 200
+      },
+      {
+        "feature": "historical_fires",
+        "psi": 1.2118,
+        "status": "deriva",
+        "baseline_mean": 7.3823,
+        "current_mean": 9.745,
+        "samples": 200
+      },
+      {
+        "feature": "slope",
+        "psi": 8.9544,
+        "status": "deriva",
+        "baseline_mean": 22.9934,
+        "current_mean": 2.6792,
+        "samples": 200
+      }
+    ],
+    "alerts_summary": {
+      "total": 4,
+      "nueva": 4,
+      "en_revision": 0,
+      "cerrada": 0
+    },
+    "notifications_summary": {
+      "total": 1440,
+      "unread": 1439
+    }
+  },
+  "ok": true
+}

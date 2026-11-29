@@ -1,0 +1,4 @@
+# Autorización por grupo · 2026-11-29T06:54Z
+Usuario de prueba con cognito:groups = ['usuarios']
+GET /api/v1/ops/overview -> HTTP 403
+{"detail":"Se requiere el grupo operadores"}

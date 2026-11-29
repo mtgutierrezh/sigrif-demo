@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-11-29T07:06:48.017004+00:00",
+  "base_url": "https://sigrif-valparaiso.duckdns.org",
+  "path": "/api/v1/status",
+  "stage_seconds": 20,
+  "pause_seconds": 12,
+  "nginx_limit": "limit_req zone=api rate=10r/s burst=20 nodelay",
+  "stages": [
+    {
+      "concurrency": 10,
+      "duration_seconds": 20.54,
+      "requests": 191,
+      "status_counts": {
+        "200": 191
+      },
+      "success_200": 191,
+      "rate_limited_429": 0,
+      "errors": 0,
+      "throughput_rps": 9.301,
+      "success_throughput_rps": 9.301,
+      "latency_200_ms": {
+        "count": 191,
+        "min": 566.65,
+        "mean": 1065.01,
+        "p50": 912.31,
+        "p95": 1700.33,
+        "p99": 2325.18,
+        "max": 2364.81
+      }
+    }
+  ],
+  "prometheus": {
+    "available": true,
+    "samples": [
+      {
+        "timestamp": "2026-11-29T07:06:48.069982+00:00",
+        "cpu_percent": 4.7,
+        "memory_percent": 48.2
+      },
+      {
+        "timestamp": "2026-11-29T07:06:54.105318+00:00",
+        "cpu_percent": 4.7,
+        "memory_percent": 48.2
+      },
+      {
+        "timestamp": "2026-11-29T07:07:00.254507+00:00",
+        "cpu_percent": 21.6,
+        "memory_percent": 49.06
+      },
+      {
+        "timestamp": "2026-11-29T07:07:06.441642+00:00",
+        "cpu_percent": 21.6,
+        "memory_percent": 49.06
+      }
+    ],
+    "cpu_max_percent": 21.6,
+    "cpu_mean_percent": 13.15,
+    "memory_max_percent": 49.06,
+    "memory_mean_percent": 48.63,
+    "over_80_percent": false,
+    "error": "",
+    "csv": "/mnt/NeuralVault/ava_blackboard/ARQUITECTURA_DE_SISTEMAS_001D/EA2/sigrif-demo/docs/evidencias/pruebas/performance/saturacion_10/cpu_ram.csv"
+  },
+  "aborted_by_cpu": false,
+  "sampler": {
+    "available": false,
+    "error": "no solicitado"
+  },
+  "overall": {
+    "concurrency": null,
+    "duration_seconds": 20.54,
+    "requests": 191,
+    "status_counts": {
+      "200": 191
+    },
+    "success_200": 191,
+    "rate_limited_429": 0,
+    "errors": 0,
+    "throughput_rps": 9.299,
+    "success_throughput_rps": 9.299,
+    "latency_200_ms": {
+      "count": 191,
+      "min": 566.65,
+      "mean": 1065.01,
+      "p50": 912.31,
+      "p95": 1700.33,
+      "p99": 2325.18,
+      "max": 2364.81
+    },
+    "note": "agregado de todas las etapas; latencias solo de respuestas 200"
+  },
+  "records": 191,
+  "csv": "/mnt/NeuralVault/ava_blackboard/ARQUITECTURA_DE_SISTEMAS_001D/EA2/sigrif-demo/docs/evidencias/pruebas/performance/saturacion_10/carga_registros.csv"
+}

@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-11-29T07:07:17.382282+00:00",
+  "base_url": "https://sigrif-valparaiso.duckdns.org",
+  "path": "/api/v1/status",
+  "stage_seconds": 45,
+  "pause_seconds": 12,
+  "nginx_limit": "limit_req zone=api rate=10r/s burst=20 nodelay",
+  "stages": [
+    {
+      "concurrency": 1,
+      "duration_seconds": 45.31,
+      "requests": 131,
+      "status_counts": {
+        "200": 131
+      },
+      "success_200": 131,
+      "rate_limited_429": 0,
+      "errors": 0,
+      "throughput_rps": 2.891,
+      "success_throughput_rps": 2.891,
+      "latency_200_ms": {
+        "count": 131,
+        "min": 273.17,
+        "mean": 345.7,
+        "p50": 329.94,
+        "p95": 434.18,
+        "p99": 497.75,
+        "max": 938.28
+      }
+    },
+    {
+      "concurrency": 5,
+      "duration_seconds": 45.32,
+      "requests": 406,
+      "status_counts": {
+        "200": 406
+      },
+      "success_200": 406,
+      "rate_limited_429": 0,
+      "errors": 0,
+      "throughput_rps": 8.959,
+      "success_throughput_rps": 8.959,
+      "latency_200_ms": {
+        "count": 406,
+        "min": 275.18,
+        "mean": 555.91,
+        "p50": 554.8,
+        "p95": 692.08,
+        "p99": 779.76,
+        "max": 1290.62
+      }
+    }
+  ],
+  "prometheus": {
+    "available": true,
+    "samples": [
+      {
+        "timestamp": "2026-11-29T07:07:17.434317+00:00",
+        "cpu_percent": 46.23,
+        "memory_percent": 49.24
+      },
+      {
+        "timestamp": "2026-11-29T07:07:23.177091+00:00",
+        "cpu_percent": 46.23,
+        "memory_percent": 49.24
+      },
+      {
+        "timestamp": "2026-11-29T07:07:29.110695+00:00",
+        "cpu_percent": 53.58,
+        "memory_percent": 48.21
+      },
+      {
+        "timestamp": "2026-11-29T07:07:35.211663+00:00",
+        "cpu_percent": 53.58,
+        "memory_percent": 48.21
+      },
+      {
+        "timestamp": "2026-11-29T07:07:41.190270+00:00",
+        "cpu_percent": 53.58,
+        "memory_percent": 48.21
+      },
+      {
+        "timestamp": "2026-11-29T07:07:46.987755+00:00",
+        "cpu_percent": 46.13,
+        "memory_percent": 48.84
+      },
+      {
+        "timestamp": "2026-11-29T07:07:52.940867+00:00",
+        "cpu_percent": 46.13,
+        "memory_percent": 48.84
+      },
+      {
+        "timestamp": "2026-11-29T07:07:59.239420+00:00",
+        "cpu_percent": 31.19,
+        "memory_percent": 47.49
+      },
+      {
+        "timestamp": "2026-11-29T07:08:05.532991+00:00",
+        "cpu_percent": 31.19,
+        "memory_percent": 47.49
+      },
+      {
+        "timestamp": "2026-11-29T07:08:11.244255+00:00",
+        "cpu_percent": 31.19,
+        "memory_percent": 47.49
+      },
+      {
+        "timestamp": "2026-11-29T07:08:17.389360+00:00",
+        "cpu_percent": 28.8,
+        "memory_percent": 48.82
+      },
+      {
+        "timestamp": "2026-11-29T07:08:23.451832+00:00",
+        "cpu_percent": 28.8,
+        "memory_percent": 48.82
+      },
+      {
+        "timestamp": "2026-11-29T07:08:29.476251+00:00",
+        "cpu_percent": 42.09,
+        "memory_percent": 48.79
+      },
+      {
+        "timestamp": "2026-11-29T07:08:35.291962+00:00",
+        "cpu_percent": 42.09,
+        "memory_percent": 48.79
+      },
+      {
+        "timestamp": "2026-11-29T07:08:41.275579+00:00",
+        "cpu_percent": 42.09,
+        "memory_percent": 48.79
+      },
+      {
+        "timestamp": "2026-11-29T07:08:47.359517+00:00",
+        "cpu_percent": 59.93,
+        "memory_percent": 48.85
+      },
+      {
+        "timestamp": "2026-11-29T07:08:53.437532+00:00",
+        "cpu_percent": 59.93,
+        "memory_percent": 48.85
+      },
+      {
+        "timestamp": "2026-11-29T07:08:59.608030+00:00",
+        "cpu_percent": 84.41,
+        "memory_percent": 48.42
+      }
+    ],
+    "cpu_max_percent": 84.41,
+    "cpu_mean_percent": 45.95,
+    "memory_max_percent": 49.24,
+    "memory_mean_percent": 48.52,
+    "over_80_percent": true,
+    "error": "",
+    "csv": "/mnt/NeuralVault/ava_blackboard/ARQUITECTURA_DE_SISTEMAS_001D/EA2/sigrif-demo/docs/evidencias/pruebas/performance/cpu_ram.csv"
+  },
+  "aborted_by_cpu": true,
+  "sampler": {
+    "available": false,
+    "error": "no solicitado"
+  },
+  "overall": {
+    "concurrency": null,
+    "duration_seconds": 90.63,
+    "requests": 537,
+    "status_counts": {
+      "200": 537
+    },
+    "success_200": 537,
+    "rate_limited_429": 0,
+    "errors": 0,
+    "throughput_rps": 5.925,
+    "success_throughput_rps": 5.925,
+    "latency_200_ms": {
+      "count": 537,
+      "min": 273.17,
+      "mean": 504.63,
+      "p50": 512.29,
+      "p95": 674.97,
+      "p99": 779.76,
+      "max": 1290.62
+    },
+    "note": "agregado de todas las etapas; latencias solo de respuestas 200"
+  },
+  "records": 537,
+  "csv": "/mnt/NeuralVault/ava_blackboard/ARQUITECTURA_DE_SISTEMAS_001D/EA2/sigrif-demo/docs/evidencias/pruebas/performance/carga_registros.csv"
+}

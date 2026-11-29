@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-11-29T07:02:07.416198+00:00",
+  "instance": "i-03b99e09039f981c3",
+  "region": "us-east-2",
+  "executed": false,
+  "command_id": null,
+  "status": null,
+  "stdout": "",
+  "stderr": "",
+  "error": "aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'."
+}
