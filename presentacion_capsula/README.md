@@ -21,9 +21,10 @@ no esté respaldado por el sistema real.
 - Idea: la información está dispersa; SIGRIF la convierte en una decisión
   operativa explicable.
 - Cifras: **563 zonas**, **38 comunas**, **24.596 celdas H3**.
-- Imagen: mapa real con Sector Tranque de la Luz en nivel Alto, P(Alto) 1,00 y
-  cinco acciones prescriptivas.
-- Aviso: prototipo académico; no reemplaza a CONAF ni SENAPRED.
+- Imagen: mapa con el **escenario simulado** de Sector Tranque de la Luz en
+  nivel Alto, P(Alto) 1,00 y cinco acciones prescriptivas.
+- Aviso: el escenario es simulado (entrada manual de variables), **no una
+  predicción real**; prototipo académico que no reemplaza a CONAF ni SENAPRED.
 
 **Fuente:** `docs/evidencias/mapa/08_mapa_alto.png`,
 `EA3/EP3/evidencias/.../outputs/evaluate_zone51_alto.json`.
@@ -62,7 +63,9 @@ no esté respaldado por el sistema real.
   root; secretos en SSM; S3 privado.
 - Operación: Prometheus + Grafana (10 paneles), CloudWatch (5 log groups +
   alarmas), `/operaciones`, blue-green con verificación `X-App-Color`.
-- Imagen: dashboard **SIGRIF · Operación** (captura 16-11-2026).
+- Imagen: dashboard **SIGRIF · Operación** sin recorte adicional, con las 10
+  tarjetas y la fila KPI completas (captura 16-11-2026; el panel de drift
+  inferior queda parcial porque la captura original termina ahí).
 - Estado: blue activo, `sigrif-backend:fase2`, modelo 0.2.0.
 
 **Fuente:** `docs/evidencias/operacion/09_grafana_dashboard.png`, `auth.py`,
@@ -72,16 +75,23 @@ no esté respaldado por el sistema real.
 
 - Título: **"Lo que está funcionando hoy"**.
 - Tarjetas: 563/38; 24.596 H3; **233 pruebas backend + 38 frontend** (2
-  omitidas, 80,06 %); accuracy 0,875; blue-green `blue`; p95 < 2 s.
+  omitidas, 80,06 %); accuracy 0,875; blue-green `blue`; **p95 1,69 s**.
+- p95: **1.689 ms** sobre las últimas **500 solicitudes a la API**, reportado
+  por `/api/v1/status` (ventana móvil desde el último despliegue; no es una
+  prueba de carga).
+- Alertas: **0 zonas en nivel Alto** (clasificación del modelo) y **4 alertas
+  abiertas** en la bandeja de gestión (creadas entre el 16 y el 25 de
+  noviembre). No son el mismo contador.
 - Nota: la línea base era **195 backend**; la matriz ampliada de robustez y
   metamórficas llegó a **233 + 2 omitidas** y **80,06 %**.
 - Verificación: 29-11-2026 03:48 CLT, commit `cf15259`, 563 zonas, DMC hace 18
-  min, 0 alertas activas.
+  min.
 - Aviso: no se incluyen métricas de usuarios, ahorro ni impacto porque no fueron
   medidas.
 
 **Fuente:** `/api/v1/status`, `/api/v1/version`,
-`docs/evidencias/salidas/verificacion_2026-11-29.txt`.
+`docs/evidencias/salidas/verificacion_2026-11-29.txt`, `/api/v1/ops/executive` y
+el centro de alertas.
 
 ### 06 · Continuidad
 

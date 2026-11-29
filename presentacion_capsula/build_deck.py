@@ -162,6 +162,31 @@ def add_cover_image(slide, path: Path, x, y, w, h, centering=(0.5, 0.5)):
     return pic
 
 
+def add_contain_image(slide, path: Path, x, y, w, h):
+    """Inserta la imagen completa dentro del cuadro, sin recortar."""
+    img = Image.open(path).convert("RGB")
+    image_ratio = img.width / img.height
+    box_ratio = w / h
+    if image_ratio > box_ratio:
+        draw_w = w
+        draw_h = w / image_ratio
+    else:
+        draw_h = h
+        draw_w = h * image_ratio
+    fitted = img.resize(
+        (round(draw_w * 260), round(draw_h * 260)), Image.Resampling.LANCZOS
+    )
+    tmp = TMP / f"contain_{path.stem}.jpg"
+    fitted.save(tmp, quality=94)
+    return slide.shapes.add_picture(
+        str(tmp),
+        Inches(x + (w - draw_w) / 2),
+        Inches(y + (h - draw_h) / 2),
+        Inches(draw_w),
+        Inches(draw_h),
+    )
+
+
 def bullet_block(slide, x, y, w, h, items, size=12.5, color=TEXT, bullet_color=LIME,
                  gap=5):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
@@ -228,16 +253,22 @@ add_rect(slide, 7.48, 0.55, 5.28, 6.3, PANEL2, LINE)
 add_cover_image(slide, ROOT / "docs/evidencias/mapa/08_mapa_alto.png", 7.6, 0.68, 5.04, 3.5,
                 centering=(0.5, 0.5))
 add_textbox(slide, 7.6, 4.26, 5.04, 0.24,
-            "Sector Tranque de la Luz · nivel Alto", 10, MUTED, False, PP_ALIGN.RIGHT)
+            "Sector Tranque de la Luz · escenario Alto simulado", 10, MUTED, False,
+            PP_ALIGN.RIGHT)
 add_rect(slide, 7.6, 4.62, 5.04, 1.5, RGBColor(0x1E, 0x2A, 0x22), LIME, line_width=1.2)
 add_textbox(slide, 7.78, 4.74, 2.4, 0.24, "P(Alto)", 9, LIME, True)
 add_textbox(slide, 7.78, 4.94, 2.4, 0.5, "1,00", 28, TEXT, True)
 add_textbox(slide, 10.0, 4.78, 2.45, 0.3, "5 acciones", 14, LIME, True, PP_ALIGN.RIGHT)
 add_textbox(slide, 10.0, 5.08, 2.45, 0.3, "prescriptivas", 10, TEXT, False, PP_ALIGN.RIGHT)
-add_textbox(slide, 7.78, 5.6, 4.65, 0.35,
-            "Evaluación real registrada · 16-11-2026", 9, MUTED)
+add_textbox(slide, 7.78, 5.6, 4.65, 0.22,
+            "Escenario simulado · 16-11-2026", 9, MUTED)
+add_textbox(slide, 7.78, 5.82, 4.65, 0.22,
+            "Entrada manual; no es una predicción real.", 8, MUTED)
 notes(slide, "Fuente: docs/evidencias/mapa/08_mapa_alto.png (16-11-2026). "
-             "Cifras base: 563 zonas, 38 comunas, 24.596 celdas H3 res 8.")
+             "El mapa muestra un ESCENARIO SIMULADO con variables ingresadas a mano "
+             "(temperatura 35 °C, humedad 18 %, viento 65 km/h); no es una predicción "
+             "real ni una condición observada. Cifras base: 563 zonas, 38 comunas, "
+             "24.596 celdas H3 res 8.")
 
 # ---------------------------------------------------------------------------
 # 02 · Arquitectura
@@ -360,47 +391,51 @@ add_bg(slide)
 add_header(slide, "Operación y seguridad", "Roles, TLS y observabilidad en el mismo flujo",
            "La demo no solo predice: autentica, limita, registra, alerta y se puede desplegar sin cortar el servicio.")
 
-add_rect(slide, 0.55, 2.0, 5.95, 2.6, PANEL, LINE)
-add_textbox(slide, 0.78, 2.15, 5.5, 0.24, "SEGURIDAD", 9.5, LIME, True)
-bullet_block(slide, 0.78, 2.44, 5.45, 2.05, [
+add_rect(slide, 0.55, 2.0, 5.55, 1.78, PANEL, LINE)
+add_textbox(slide, 0.78, 2.13, 5.1, 0.22, "SEGURIDAD", 9.5, LIME, True)
+bullet_block(slide, 0.78, 2.4, 5.05, 1.1, [
     "Cognito + JWT RS256; grupos usuarios / operadores.",
     "401 sin token; 403 si falta el grupo operadores.",
     "TLS 1.2/1.3, HSTS y cabeceras de seguridad.",
     "Rate limit 10 r/s por IP; /metrics solo localhost.",
     "SSM sin SSH; IMDSv2; app no root.",
     "Secretos en SSM; S3 privado, cifrado y versionado.",
-], size=10.8, gap=3)
-add_textbox(slide, 0.78, 4.16, 5.4, 0.2, "El usuario público solo puede leer.", 8.5, MUTED, False)
+], size=10, gap=1)
+add_textbox(slide, 0.78, 3.58, 5.05, 0.18,
+            "El usuario público solo puede leer.", 8, MUTED, False)
 
-add_rect(slide, 6.85, 2.0, 5.85, 2.6, PANEL, LINE)
-add_textbox(slide, 7.08, 2.15, 5.4, 0.24, "OPERACIÓN", 9.5, LIME, True)
-bullet_block(slide, 7.08, 2.44, 5.35, 2.05, [
+add_rect(slide, 0.55, 3.9, 5.55, 1.78, PANEL, LINE)
+add_textbox(slide, 0.78, 4.03, 5.1, 0.22, "OPERACIÓN", 9.5, LIME, True)
+bullet_block(slide, 0.78, 4.3, 5.05, 1.1, [
     "Prometheus + Grafana: 10 paneles de operación.",
     "CloudWatch: 5 grupos de logs y alarmas de CPU/status.",
     "/operaciones: frescura, cola SQS, drift PSI y fuentes.",
     "Blue-green: health → upstream → X-App-Color → stop.",
     "CI: ruff, mypy, pytest, bandit y pip-audit.",
     "Alertas y acciones con responsable e historial.",
-], size=10.8, gap=3)
-add_textbox(slide, 7.08, 4.16, 5.35, 0.2, "Grafana y /operaciones exigen grupo operadores.", 8.5, MUTED, False)
+], size=10, gap=1)
+add_textbox(slide, 0.78, 5.48, 5.05, 0.18,
+            "Grafana y /operaciones exigen grupo operadores.", 8, MUTED, False)
 
-add_textbox(slide, 0.55, 4.78, 7.4, 0.24, "DASHBOARD SIGRIF · OPERACIÓN", 9.5, LIME, True)
-add_rect(slide, 0.55, 5.03, 6.55, 1.85, PANEL2, LINE)
-add_cover_image(slide, ROOT / "docs/evidencias/operacion/09_grafana_dashboard.png",
-                0.62, 5.09, 6.41, 1.73, centering=(0.5, 0.52))
+add_textbox(slide, 6.35, 2.0, 6.3, 0.24, "DASHBOARD SIGRIF · OPERACIÓN", 9.5, LIME, True)
+add_rect(slide, 6.35, 2.28, 6.35, 4.6, PANEL2, LINE)
+add_contain_image(slide, ROOT / "docs/evidencias/operacion/09_grafana_dashboard.png",
+                  6.43, 2.36, 6.19, 4.44)
 
-add_rect(slide, 7.3, 5.03, 5.4, 1.85, RGBColor(0x1E, 0x2A, 0x22), LIME, line_width=1.2)
-add_textbox(slide, 7.5, 5.16, 4.95, 0.24, "BLUE-GREEN VERIFICADO", 9.5, LIME, True)
-add_textbox(slide, 7.5, 5.46, 4.95, 0.85,
-            "Color activo: blue\nImagen: sigrif-backend:fase2\nModelo: random-forest-0.2.0",
-            11, TEXT, True, line_spacing=1.25)
-add_textbox(slide, 7.5, 6.38, 4.95, 0.35,
-            "Verificado 29-11-2026. Si falla la verificación, Nginx restaura el color anterior.",
-            8, MUTED, False, line_spacing=1.1)
+add_rect(slide, 0.55, 5.8, 5.55, 1.08, RGBColor(0x1E, 0x2A, 0x22), LIME, line_width=1.2)
+add_textbox(slide, 0.75, 5.9, 5.15, 0.22, "BLUE-GREEN VERIFICADO", 9.5, LIME, True)
+add_textbox(slide, 0.75, 6.12, 5.15, 0.5,
+            "Color activo: blue · Imagen: sigrif-backend:fase2\nModelo: random-forest-0.2.0",
+            9.8, TEXT, True, line_spacing=1.15)
+add_textbox(slide, 0.75, 6.62, 5.15, 0.22,
+            "Verificado 29-11-2026. Si falla, Nginx restaura el color anterior.",
+            7.5, MUTED, False)
 
 add_footer(slide, 4, "Fuente: auth.py, nginx.prod.https.conf, docker-compose.prod.yml, "
                      "observability/ y /api/v1/version (29-11-2026) · captura 16-11-2026.")
-notes(slide, "El panel de Grafana de la captura tiene datos del 16-11-2026; no prometer "
+notes(slide, "El dashboard se muestra sin recorte adicional: las 10 tarjetas y la fila "
+             "KPI están completas; el panel de drift inferior queda parcial porque la "
+             "captura original termina ahí. Los datos son del 16-11-2026, no prometer "
              "cifras en vivo. El color blue y la imagen fase2 se verificaron el 29-11-2026.")
 
 # ---------------------------------------------------------------------------
@@ -416,7 +451,7 @@ cards = [
     ("233 + 38", "pruebas backend + frontend", "2 omitidas · 80,06 % cobertura backend"),
     ("0,875", "accuracy del modelo", "Macro F1 0,8644 · Weighted 0,8761"),
     ("blue", "blue-green activo", "sigrif-backend:fase2"),
-    ("< 2 s", "p95 en la verificación", "health 200 · 563 zonas · stale=false"),
+    ("1,69 s", "p95 en la verificación", "1.689 ms · ventana de 500 solicitudes"),
 ]
 for i, (num, label, sub) in enumerate(cards):
     row, col = divmod(i, 3)
@@ -427,20 +462,29 @@ for i, (num, label, sub) in enumerate(cards):
     add_textbox(slide, x + 0.2, y + 0.4, 3.5, 0.58, num, 28, LIME, True)
     add_textbox(slide, x + 0.2, y + 1.12, 3.5, 0.55, sub, 9.5, TEXT, False, line_spacing=1.15)
 
-add_textbox(slide, 0.55, 6.05, 12.1, 0.32,
-            "Verificación 29-11-2026 03:48 CLT · commit cf15259 · ingesta DMC hace 18 min · 0 alertas activas",
+add_textbox(slide, 0.55, 6.0, 12.1, 0.24,
+            "Verificación 29-11-2026 03:48 CLT · commit cf15259 · ingesta DMC hace 18 min",
             10, TEXT, True)
-add_textbox(slide, 0.55, 6.38, 12.1, 0.3,
-            "La línea base era 195 backend; la matriz ampliada de robustez y metamórficas llegó a 233 aprobadas + 2 omitidas y 80,06 % de cobertura.",
-            9, MUTED)
-add_textbox(slide, 0.55, 6.66, 12.1, 0.22,
-            "No se incluyen métricas de usuarios, ahorro ni impacto: no fueron medidas.",
+add_textbox(slide, 0.55, 6.24, 12.1, 0.24,
+            "Estado al 29-11: 0 zonas en nivel Alto (clasificación) · 4 alertas abiertas en la bandeja de gestión (16–25 nov)",
+            9.5, TEXT, True)
+add_textbox(slide, 0.55, 6.48, 12.1, 0.22,
+            "p95 = 1.689 ms sobre las últimas 500 solicitudes a la API (ventana móvil reportada por /api/v1/status; no es una prueba de carga).",
+            8.5, MUTED)
+add_textbox(slide, 0.55, 6.7, 12.1, 0.22,
+            "Línea base 195 backend; la matriz ampliada llegó a 233 + 2 omitidas y 80,06 %. No se midieron usuarios, ahorro ni impacto.",
             8.5, MUTED)
 
-add_footer(slide, 5, "Fuente: /api/v1/status y /api/v1/version (29-11-2026), ml/metrics.json, "
-                     "docs/evidencias/salidas/verificacion_2026-11-29.txt.")
-notes(slide, "195 es la medición base de la entrega; 197 incluye las pruebas nuevas de "
-             "robustez/metamórficas. No inventar usuarios ni ahorro.")
+add_footer(slide, 5, "Fuente: /api/v1/status y /api/v1/version (29-11-2026), "
+                     "docs/evidencias/salidas/verificacion_2026-11-29.txt, /api/v1/ops/executive "
+                     "y centro de alertas.")
+notes(slide, "El p95 de /api/v1/status es una ventana móvil de las últimas 500 "
+             "solicitudes a la API; el valor 1.689 ms corresponde a la verificación "
+             "del 29-11 a las 03:48 CLT. "
+             "El campo active_alerts de /status cuenta zonas en nivel Alto, no alertas de la "
+             "bandeja: al 29-11 había 0 zonas en Alto y 4 alertas abiertas (todas 'nueva', "
+             "creadas entre el 16 y el 25 de noviembre). 195 es la medición base de la entrega; "
+             "la matriz ampliada llegó a 233 aprobadas + 2 omitidas. No inventar usuarios ni ahorro.")
 
 # ---------------------------------------------------------------------------
 # 06 · Continuidad

@@ -51,7 +51,8 @@ Si producción falla el día de la grabación, usar las capturas de
 - `operacion/16_simulador_alto.png` para el simulador;
 - `fase1/21_operaciones_fase1.png` para operación;
 - `operacion/09_grafana_dashboard.png` para observabilidad;
-- `operacion/reporte_alto-1.png` y `reporte_alto-2.png` para reportes;
+- `operacion/reporte_alto_completo.png` para el reporte completo (o
+  `reporte_alto-1.png` y `reporte_alto-2.png` por página);
 - `fase2/26_prioridad_territorial.png` para priorización.
 
 No se deben presentar capturas como si fueran una demo en vivo. Si se usa una
