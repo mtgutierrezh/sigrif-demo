@@ -62,6 +62,7 @@ class ZoneOptionOut(BaseModel):
     historical_fires: int
     slope: float
     dominant_fuel: str
+    updated_at: datetime
     population: float | None = None
 
 

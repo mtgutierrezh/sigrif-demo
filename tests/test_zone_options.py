@@ -23,19 +23,21 @@ def engine():
                 "CREATE TABLE zones (id INTEGER PRIMARY KEY, name VARCHAR(80), "
                 "comuna VARCHAR(80), risk_level VARCHAR(10), risk_score FLOAT, "
                 "vegetation FLOAT, historical_fires INTEGER, slope FLOAT, "
-                "dominant_fuel VARCHAR(40))"
+                "dominant_fuel VARCHAR(40), updated_at DATETIME)"
             )
         )
         connection.execute(
             text(
                 "INSERT INTO zones VALUES "
-                "(1, 'Cerro Ñielol', 'Valparaíso', 'Medio', 0.42, 0.6, 12, 18.5, 'Bosque nativo')"
+                "(1, 'Cerro Ñielol', 'Valparaíso', 'Medio', 0.42, 0.6, 12, 18.5, "
+                "'Bosque nativo', '2026-11-30 10:00:00')"
             )
         )
         connection.execute(
             text(
                 "INSERT INTO zones VALUES "
-                "(2, 'Cerro Alegre', 'Valparaíso', 'Bajo', 0.03, 0.1, 0, 4.2, 'Urbano')"
+                "(2, 'Cerro Alegre', 'Valparaíso', 'Bajo', 0.03, 0.1, 0, 4.2, "
+                "'Urbano', '2026-11-30 11:00:00')"
             )
         )
     return engine
@@ -69,6 +71,7 @@ def test_zone_options_is_light_and_sorted(client: TestClient) -> None:
         "historical_fires",
         "slope",
         "dominant_fuel",
+        "updated_at",
         "population",
     }
     assert "geometry" not in payload[0]

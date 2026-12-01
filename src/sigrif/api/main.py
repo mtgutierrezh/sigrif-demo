@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 from typing import Annotated
+from typing import cast as type_cast
 
 import numpy as np
 from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
@@ -167,11 +168,7 @@ async def count_requests(
     return response
 
 
-def _zone_out(session: Session, zone: Zone) -> ZoneOut:
-    geojson = session.scalar(select(func.ST_AsGeoJSON(Zone.geometry)).where(Zone.id == zone.id))
-    latest = session.scalars(
-        select(Reading).where(Reading.zone_id == zone.id).order_by(Reading.id.desc()).limit(1)
-    ).first()
+def _zone_out_from_zone(zone: Zone, geojson: str | None, latest: Reading | None = None) -> ZoneOut:
     return ZoneOut(
         id=zone.id,
         name=zone.name,
@@ -200,6 +197,14 @@ def _zone_out(session: Session, zone: Zone) -> ZoneOut:
         geometry=json.loads(geojson) if geojson else None,
         latest_reading=ReadingOut.model_validate(latest) if latest else None,
     )
+
+
+def _zone_out(session: Session, zone: Zone) -> ZoneOut:
+    geojson = session.scalar(select(func.ST_AsGeoJSON(Zone.geometry)).where(Zone.id == zone.id))
+    latest = session.scalars(
+        select(Reading).where(Reading.zone_id == zone.id).order_by(Reading.id.desc()).limit(1)
+    ).first()
+    return _zone_out_from_zone(zone, geojson, latest)
 
 
 def _evaluation_summary(
@@ -356,6 +361,19 @@ def list_zones(
     return [_zone_out(session, zone) for zone in zones]
 
 
+@app.get("/api/v1/zones/map", response_model=list[ZoneOut])
+def zone_map(
+    session: Annotated[Session, Depends(get_session)],
+) -> list[ZoneOut]:
+    """Zonas con geometría en una sola consulta, sin leer la última lectura."""
+
+    rows = session.execute(select(Zone, func.ST_AsGeoJSON(Zone.geometry)).order_by(Zone.id)).all()
+    return [
+        _zone_out_from_zone(type_cast(Zone, zone), type_cast(str | None, geojson))
+        for zone, geojson in rows
+    ]
+
+
 @app.get("/api/v1/zones/options", response_model=list[ZoneOptionOut])
 def zone_options(
     session: Annotated[Session, Depends(get_session)],
@@ -373,6 +391,7 @@ def zone_options(
             Zone.historical_fires,
             Zone.slope,
             Zone.dominant_fuel,
+            Zone.updated_at,
         ).order_by(Zone.name)
     ).all()
     population = official_population_by_name()
@@ -388,6 +407,7 @@ def zone_options(
             historical_fires=row.historical_fires,
             slope=row.slope,
             dominant_fuel=row.dominant_fuel,
+            updated_at=row.updated_at,
             population=population.get(row.name) or None,
         )
         for row in rows
