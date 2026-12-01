@@ -367,7 +367,8 @@ def zone_map(
 ) -> list[ZoneOut]:
     """Zonas con geometría en una sola consulta, sin leer la última lectura."""
 
-    rows = session.execute(select(Zone, func.ST_AsGeoJSON(Zone.geometry)).order_by(Zone.id)).all()
+    geometry = func.ST_SimplifyPreserveTopology(Zone.geometry, 0.0001)
+    rows = session.execute(select(Zone, func.ST_AsGeoJSON(geometry)).order_by(Zone.id)).all()
     return [
         _zone_out_from_zone(type_cast(Zone, zone), type_cast(str | None, geojson))
         for zone, geojson in rows
