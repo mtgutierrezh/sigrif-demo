@@ -151,6 +151,11 @@ class RiskCell(Base):
 
 class Evaluation(Base):
     __tablename__ = "evaluations"
+    __table_args__ = (
+        Index("ix_evaluations_zone_id_id", "zone_id", "id"),
+        Index("ix_evaluations_reading_id", "reading_id"),
+        Index("ix_evaluations_created_at_id", "created_at", "id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     zone_id: Mapped[int] = mapped_column(ForeignKey("zones.id", ondelete="CASCADE"))
