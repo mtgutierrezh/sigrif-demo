@@ -10,6 +10,8 @@ function LocalSession({ children }: { children: ReactNode }) {
     () => ({
       status: "authenticated",
       name: "Demo local",
+      email: "demo@sigrif.cl",
+      role: "Operador",
       canSimulate: true,
       signIn: () => undefined,
       signOut: () => undefined,
@@ -39,6 +41,8 @@ function OidcSession({ children }: { children: ReactNode }) {
     () => ({
       status: auth.isLoading ? "loading" : auth.isAuthenticated ? "authenticated" : "anonymous",
       name: auth.user?.profile.name ?? auth.user?.profile.email,
+      email: auth.user?.profile.email,
+      role: groups.includes("operadores") ? "Operador" : "Usuario",
       token: auth.user?.access_token,
       canSimulate: groups.includes("operadores"),
       signIn: () => void auth.signinRedirect({ prompt: "login" }),

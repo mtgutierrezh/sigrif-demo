@@ -1,4 +1,4 @@
-import { LogIn, LogOut, Menu, X } from "lucide-react";
+import { LogIn, LogOut, Menu, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
@@ -58,18 +58,32 @@ export function TopBar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           {isAuthEnabled ? (
             authenticated ? (
-              <button
-                type="button"
-                onClick={session.signOut}
-                className="inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.04em] text-bone hover:text-surveyor"
-                style={{ fontSize: "11px", lineHeight: 1.2, height: "24px", padding: "0 8px" }}
-              >
-                <LogOut size={12} strokeWidth={1.5} aria-hidden="true" />
-                Salir
-              </button>
+              <>
+                <NavLink
+                  to="/cuenta"
+                  className={({ isActive }) =>
+                    `inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.04em] transition-colors ${
+                      isActive ? "text-surveyor" : "text-bone hover:text-surveyor"
+                    }`
+                  }
+                  style={{ fontSize: "11px", lineHeight: 1.2, height: "24px", padding: "0 8px" }}
+                >
+                  <UserRound size={12} strokeWidth={1.5} aria-hidden="true" />
+                  Mi cuenta
+                </NavLink>
+                <button
+                  type="button"
+                  onClick={session.signOut}
+                  className="inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.04em] text-bone hover:text-surveyor"
+                  style={{ fontSize: "11px", lineHeight: 1.2, height: "24px", padding: "0 8px" }}
+                >
+                  <LogOut size={12} strokeWidth={1.5} aria-hidden="true" />
+                  Salir
+                </button>
+              </>
             ) : (
               <button
                 type="button"
@@ -112,6 +126,18 @@ export function TopBar() {
                 {link.label}
               </NavLink>
             ))}
+            {authenticated ? (
+              <NavLink
+                to="/cuenta"
+                className={({ isActive }) =>
+                  `font-mono text-[13px] uppercase tracking-[0.08em] ${
+                    isActive ? "text-surveyor" : "text-bone"
+                  }`
+                }
+              >
+                Mi cuenta
+              </NavLink>
+            ) : null}
           </nav>
         </div>
       ) : null}

@@ -3,6 +3,8 @@ import { createContext, useContext } from "react";
 export interface Session {
   status: "loading" | "authenticated" | "anonymous";
   name?: string;
+  email?: string;
+  role: "Usuario" | "Operador";
   token?: string;
   canSimulate: boolean;
   signIn: () => void;

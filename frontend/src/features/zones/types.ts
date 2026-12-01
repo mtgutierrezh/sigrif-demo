@@ -287,6 +287,19 @@ export interface NotificationSummary {
   unread: number;
 }
 
+export interface RiskNotification {
+  id: number;
+  zone_id: number;
+  zone_name: string;
+  comuna: string;
+  event_type: string;
+  level_from: RiskLevel | null;
+  level_to: RiskLevel | null;
+  title: string;
+  detail: string | null;
+  created_at: string;
+}
+
 export interface ZoneAlert {
   id: number;
   name: string;

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { fetchJson, patchJson } from "../../lib/api";
-import type { NotificationEvent, NotificationSummary } from "./types";
+import type { NotificationEvent, NotificationSummary, RiskNotification } from "./types";
 
 export function useNotifications(unreadOnly = false) {
   return useQuery({
@@ -11,6 +11,15 @@ export function useNotifications(unreadOnly = false) {
         `/api/v1/notifications?limit=100${unreadOnly ? "&unread_only=true" : ""}`,
       ),
     refetchInterval: 30_000,
+  });
+}
+
+export function useRiskNotifications(enabled = true) {
+  return useQuery({
+    queryKey: ["risk-notifications"],
+    queryFn: () => fetchJson<RiskNotification[]>("/api/v1/notifications/risk?limit=50"),
+    enabled,
+    refetchInterval: 60_000,
   });
 }
 

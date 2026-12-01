@@ -20,6 +20,7 @@ const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
 const PriorityPage = lazy(() => import("./pages/PriorityPage"));
 const ActionsPage = lazy(() => import("./pages/ActionsPage"));
 const ComparePage = lazy(() => import("./pages/ComparePage"));
+const AccountPage = lazy(() => import("./pages/AccountPage"));
 const AuthCallbackPage = lazy(() => import("./pages/AuthCallbackPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -44,6 +45,7 @@ export function App() {
                 <Route path="/prioridad" element={<PriorityPage />} />
                 <Route path="/acciones" element={<ActionsPage />} />
                 <Route path="/comparar" element={<ComparePage />} />
+                <Route path="/cuenta" element={<AccountPage />} />
                 <Route path="/auth/callback" element={<AuthCallbackPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
