@@ -66,6 +66,7 @@ export function useRunIngestion() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["ops"] });
       void queryClient.invalidateQueries({ queryKey: ["zones"] });
+      void queryClient.invalidateQueries({ queryKey: ["zone-map"] });
       void queryClient.invalidateQueries({ queryKey: ["status"] });
     },
   });

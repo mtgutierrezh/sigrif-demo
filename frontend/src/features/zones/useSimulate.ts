@@ -44,6 +44,7 @@ export function useSimulate() {
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["zones"] }),
+        queryClient.invalidateQueries({ queryKey: ["zone-map"] }),
         queryClient.invalidateQueries({ queryKey: ["zone"] }),
         queryClient.invalidateQueries({ queryKey: ["history"] }),
         queryClient.invalidateQueries({ queryKey: ["status"] }),
