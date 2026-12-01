@@ -17,7 +17,7 @@ import { RiskBadge } from "../components/RiskBadge";
 import { useSession } from "../components/session";
 import { useRiskNotifications } from "../features/zones/useNotifications";
 import { useZoneOptions } from "../features/zones/useZones";
-import type { RiskLevel, ZoneOption } from "../features/zones/types";
+import type { ZoneOption } from "../features/zones/types";
 import { formatDateTime, formatScore } from "../lib/format";
 import { usePageMeta } from "../lib/usePageMeta";
 
@@ -57,11 +57,6 @@ const GUIDES: Record<
     ],
   },
 };
-
-function levelKey(level: RiskLevel): "Alto" | "Medio" | "Bajo" {
-  if (level === "Alto" || level === "Medio") return level;
-  return "Bajo";
-}
 
 function ZoneRow({ zone }: { zone: ZoneOption }) {
   return (
@@ -126,7 +121,11 @@ export default function AccountPage() {
     .slice(0, 5);
   const hasHigh = highZones.length > 0;
   const riskEvents = notifications.data ?? [];
-  const guide = GUIDES[levelKey(watchZones[0]?.risk_level ?? "Alto")];
+  const activeLevel = hasHigh
+    ? "Alto"
+    : watchZones.some((zone) => zone.risk_level === "Medio")
+      ? "Medio"
+      : "Bajo";
 
   return (
     <div className="mx-auto max-w-[1120px] px-5 py-12 md:px-8 md:py-16">
@@ -231,7 +230,7 @@ export default function AccountPage() {
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {(Object.keys(GUIDES) as Array<keyof typeof GUIDES>).map((key) => {
             const item = GUIDES[key];
-            const highlighted = key === guide.title.replace("Riesgo ", "");
+            const highlighted = key === activeLevel;
             return (
               <article
                 key={key}
@@ -241,7 +240,7 @@ export default function AccountPage() {
                   <h3 className="text-[22px] tracking-[-0.02em] text-bone">{item.title}</h3>
                   {highlighted ? (
                     <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-surveyor">
-                      Prioridad
+                      {key === "Alto" ? "Prioridad" : "Nivel actual"}
                     </span>
                   ) : null}
                 </div>
