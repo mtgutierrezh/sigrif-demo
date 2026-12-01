@@ -127,3 +127,28 @@ def notification_payload(notification: Notification, zone: Zone | None) -> dict[
         "read_at": notification.read_at,
         "read_by": notification.read_by,
     }
+
+
+def risk_notification_payload(notification: Notification, zone: Zone | None) -> dict[str, Any]:
+    """Aviso público de riesgo, sin identificadores internos ni estado de lectura."""
+
+    zone_name = zone.name if zone is not None else f"Zona {notification.zone_id}"
+    comuna = zone.comuna if zone is not None else ""
+    if notification.event_type == LEVEL_CHANGE:
+        detail = (
+            f"{zone_name} ({comuna}) pasó de {notification.level_from} a {notification.level_to}."
+        )
+    else:
+        detail = f"{zone_name} ({comuna}) tiene una alerta de nivel Alto."
+    return {
+        "id": notification.id,
+        "zone_id": notification.zone_id,
+        "zone_name": zone_name,
+        "comuna": comuna,
+        "event_type": notification.event_type,
+        "level_from": notification.level_from,
+        "level_to": notification.level_to,
+        "title": notification.title,
+        "detail": detail,
+        "created_at": notification.created_at,
+    }

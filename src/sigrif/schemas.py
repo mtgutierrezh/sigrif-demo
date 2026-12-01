@@ -472,6 +472,19 @@ class NotificationSummaryOut(BaseModel):
     unread: int
 
 
+class RiskNotificationOut(BaseModel):
+    id: int
+    zone_id: int
+    zone_name: str
+    comuna: str
+    event_type: str
+    level_from: str | None = None
+    level_to: str | None = None
+    title: str
+    detail: str | None = None
+    created_at: datetime
+
+
 class ModelInfoOut(BaseModel):
     version: str
     features: list[str]

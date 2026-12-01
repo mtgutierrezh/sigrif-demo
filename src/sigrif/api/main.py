@@ -29,7 +29,7 @@ from ..actions import (
     update_action,
 )
 from ..alerts import ALERT_STATUSES, add_event, update_alert
-from ..auth import OperatorUser
+from ..auth import CurrentUser, OperatorUser
 from ..config import settings
 from ..db import get_session, init_db
 from ..evaluation import store_evaluation
@@ -57,7 +57,12 @@ from ..monitoring import (
     refresh_metrics,
     risk_counts,
 )
-from ..notifications import notification_payload
+from ..notifications import (
+    ALERT_OPENED,
+    LEVEL_CHANGE,
+    notification_payload,
+    risk_notification_payload,
+)
 from ..ops import build_executive_summary, build_service_status
 from ..prescription import build_prescription
 from ..priority import build_priority_ranking, official_population_by_name
@@ -92,6 +97,7 @@ from ..schemas import (
     PriorityRankingOut,
     ReadingOut,
     RiskFeaturesIn,
+    RiskNotificationOut,
     ScenarioOut,
     ServicesOut,
     SimulationOut,
@@ -767,6 +773,29 @@ def notifications_summary(
     _: OperatorUser,
 ) -> NotificationSummaryOut:
     return _notification_summary(session)
+
+
+@app.get("/api/v1/notifications/risk", response_model=list[RiskNotificationOut])
+def risk_notifications(
+    session: Annotated[Session, Depends(get_session)],
+    _: CurrentUser,
+    limit: Annotated[int, Query(ge=1, le=50)] = 50,
+) -> list[RiskNotificationOut]:
+    cutoff = datetime.now(UTC) - timedelta(days=30)
+    rows = session.execute(
+        select(Notification, Zone)
+        .join(Zone, Notification.zone_id == Zone.id)
+        .where(
+            Notification.event_type.in_((LEVEL_CHANGE, ALERT_OPENED)),
+            Notification.created_at >= cutoff,
+        )
+        .order_by(Notification.created_at.desc(), Notification.id.desc())
+        .limit(limit)
+    ).all()
+    return [
+        RiskNotificationOut(**risk_notification_payload(notification, zone))
+        for notification, zone in rows
+    ]
 
 
 @app.get("/api/v1/notifications", response_model=list[NotificationOut])
