@@ -1,6 +1,6 @@
 # Enlaces del proyecto SIGRIF
 
-**Última verificación:** domingo 29-11-2026
+**Última verificación:** lunes 01-12-2026
 **Commit de producción verificado:** `cf15259` (imagen desplegada)
 **Responsable:** Equipo 7 · Matías Gutiérrez, David Larenas, Víctor Mena
 
@@ -34,16 +34,25 @@ SSM; no se publica.
 
 ## 3. Entregas de la evaluación
 
-El informe técnico, las cápsulas de video y las láminas de apoyo se entregan
-en AVA. No se versionan en el repositorio.
+El informe técnico y las láminas de apoyo se entregan en AVA. Las tres cápsulas
+están publicadas en YouTube y también se suben a AVA. El repositorio no versiona
+los archivos de video.
 
-| Entrega | Formato | Duración o alcance |
-|---|---|---|
-| Informe Técnico Final Integrado | PDF y DOCX | Documento único |
-| Cápsula Técnica Integrada | Video | 8–10 min |
-| Pitch ejecutivo | Video | 2 min |
-| Manual de usuario | Video | 3–5 min |
-| Presentación de apoyo | PDF y PPTX | 6 láminas |
+| Entrega | Formato | Duración o alcance | Enlace |
+|---|---|---|---|
+| Informe Técnico Final Integrado | PDF y DOCX | Documento único | AVA |
+| Cápsula Técnica Integrada | Video | 9:44 | <https://youtu.be/11ZbRAhliiY> |
+| Pitch ejecutivo | Video | 1:20 | <https://youtu.be/M4j6aqr1FIM> |
+| Manual de Usuario | Video | 3:19 | <https://youtu.be/VIVIwgfet7w> |
+| Láminas de la cápsula | PDF y PPTX | 14 láminas | AVA |
+
+### 3.1 Cápsulas
+
+| Cápsula | Enlace |
+|---|---|
+| Explicación Técnica Integrada | <https://youtu.be/11ZbRAhliiY> |
+| Pitch | <https://youtu.be/M4j6aqr1FIM> |
+| Manual de Usuario | <https://youtu.be/VIVIwgfet7w> |
 
 ## 4. Verificación reproducible
 
@@ -63,6 +72,7 @@ Resultados del 29-11-2026 sobre la producción desplegada (`cf15259`):
 - `/api/v1/status`: **200**, 563 zonas, `last_source: dmc`, `stale: false`.
 - `/grafana/`: **302** a `/grafana/login`.
 - GitHub: **200**.
+- YouTube: las tres cápsulas responden **200** (verificado el 01-12-2026).
 
 ## 5. Notas
 
