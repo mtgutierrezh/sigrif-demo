@@ -7,9 +7,9 @@ import { SearchBox } from "../components/SearchBox";
 import { useSession } from "../components/session";
 import { TelemetryStrip } from "../components/TelemetryStrip";
 import { ZoneTable } from "../components/ZoneTable";
-import { useStatus, useZones } from "../features/zones/useZones";
+import { useStatus, useZoneOptions } from "../features/zones/useZones";
 import { zoneLabel } from "../lib/names";
-import type { Zone } from "../features/zones/types";
+import type { ZoneOption } from "../features/zones/types";
 import { useDebouncedValue } from "../lib/useDebouncedValue";
 import { riskRank } from "../lib/risk";
 
@@ -17,7 +17,7 @@ type SortKey = "risk" | "score" | "name";
 
 const PAGE_SIZE = 12;
 
-function sortZones(zones: Zone[], key: SortKey): Zone[] {
+function sortZones(zones: ZoneOption[], key: SortKey): ZoneOption[] {
   return [...zones].sort((a, b) => {
     if (key === "name") {
       return a.name.localeCompare(b.name, "es");
@@ -31,7 +31,7 @@ function sortZones(zones: Zone[], key: SortKey): Zone[] {
 
 export default function ZonesPage() {
   const { canSimulate } = useSession();
-  const zonesQuery = useZones();
+  const zonesQuery = useZoneOptions();
   const statusQuery = useStatus();
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortKey>("risk");

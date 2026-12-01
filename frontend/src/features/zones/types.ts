@@ -138,6 +138,7 @@ export interface ZoneOption {
   historical_fires: number;
   slope: number;
   dominant_fuel: string;
+  updated_at: string;
   population: number | null;
 }
 

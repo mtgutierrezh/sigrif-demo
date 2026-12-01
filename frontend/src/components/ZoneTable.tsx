@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 
-import type { Zone } from "../features/zones/types";
+import type { ZoneOption } from "../features/zones/types";
 import { formatDateTime, formatNumber } from "../lib/format";
 import { zoneLabel } from "../lib/names";
 import { RiskBadge } from "./RiskBadge";
 
-export function ZoneTable({ zones }: { zones: Zone[] }) {
+export function ZoneTable({ zones }: { zones: ZoneOption[] }) {
   return (
     <>
       <div className="hidden md:block">

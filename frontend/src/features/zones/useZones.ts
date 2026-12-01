@@ -11,6 +11,15 @@ export function useZones() {
   });
 }
 
+export function useZoneMap() {
+  return useQuery({
+    queryKey: ["zone-map"],
+    queryFn: () => fetchJson<Zone[]>("/api/v1/zones/map"),
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 15 * 60 * 1000,
+  });
+}
+
 export function useZoneOptions() {
   return useQuery({
     queryKey: ["zone-options"],

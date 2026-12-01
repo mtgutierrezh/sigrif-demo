@@ -11,7 +11,7 @@ import { TelemetryStrip } from "../components/TelemetryStrip";
 import { ZonePanel } from "../components/ZonePanel";
 import { CELL_MIN_ZOOM, useCells, type MapViewport } from "../features/zones/useCells";
 import type { Zone } from "../features/zones/types";
-import { useHistory, useStatus, useZone, useZones } from "../features/zones/useZones";
+import { useHistory, useStatus, useZone, useZoneMap } from "../features/zones/useZones";
 import { useSimulate } from "../features/zones/useSimulate";
 import { FUEL_COLORS } from "../lib/fuel";
 import { formatNumber } from "../lib/format";
@@ -33,7 +33,7 @@ export default function MapPage() {
   const cellsVisible =
     showCells && colorMode !== "risk" && (viewport?.zoom ?? 0) >= CELL_MIN_ZOOM;
 
-  const zonesQuery = useZones();
+  const zonesQuery = useZoneMap();
   const statusQuery = useStatus();
   const zoneQuery = useZone(selectedId);
   const historyQuery = useHistory(selectedId);
