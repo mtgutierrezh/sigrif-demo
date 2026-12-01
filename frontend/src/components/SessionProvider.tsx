@@ -41,8 +41,17 @@ function OidcSession({ children }: { children: ReactNode }) {
       name: auth.user?.profile.name ?? auth.user?.profile.email,
       token: auth.user?.access_token,
       canSimulate: groups.includes("operadores"),
-      signIn: () => void auth.signinRedirect(),
-      signOut: () => void auth.removeUser(),
+      signIn: () => void auth.signinRedirect({ prompt: "login" }),
+      signOut: () => {
+        void auth
+          .signoutRedirect({
+            extraQueryParams: {
+              client_id: authConfig.client_id,
+              logout_uri: `${window.location.origin}/`,
+            },
+          })
+          .catch(() => auth.removeUser());
+      },
     }),
     [auth, groups],
   );
